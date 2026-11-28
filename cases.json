@@ -68,7 +68,7 @@
 "ts": true,
 "first": 1795874400,
 "last": 1795899600,
-"n": 13
+"n": 14
 },
 {
 "icao": "RKTN",
@@ -202,7 +202,7 @@
 "ts": true,
 "first": 1795856400,
 "last": 1795897800,
-"n": 25,
+"n": 27,
 "sig": [
 "RJJJ J02 TURB",
 "RJJJ J03 TURB",
@@ -230,5 +230,15 @@
 "RJJJ Q01 TURB",
 "RJJJ Q02 TURB"
 ]
+},
+{
+"icao": "RCTP",
+"day": "20261128",
+"gmax": 20,
+"ws": true,
+"ts": false,
+"first": 1795900860,
+"last": 1795901400,
+"n": 2
 }
 ]

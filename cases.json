@@ -68,7 +68,7 @@
 "ts": true,
 "first": 1795874400,
 "last": 1795903200,
-"n": 16
+"n": 18
 },
 {
 "icao": "RKTN",
@@ -165,7 +165,7 @@
 "ws": false,
 "ts": false,
 "first": 1795855800,
-"last": 1795908000,
+"last": 1795920960,
 "n": 0,
 "sig": [
 "RJJJ J02 TURB",
@@ -174,7 +174,8 @@
 "RJJJ J05 TURB",
 "RJJJ J06 TURB",
 "RJJJ J07 TURB",
-"RJJJ J08 TURB"
+"RJJJ J08 TURB",
+"RJJJ J09 TURB"
 ]
 },
 {
@@ -201,7 +202,7 @@
 "ws": false,
 "ts": true,
 "first": 1795856400,
-"last": 1795897800,
+"last": 1795920960,
 "n": 29,
 "sig": [
 "RJJJ J02 TURB",
@@ -210,7 +211,8 @@
 "RJJJ J05 TURB",
 "RJJJ J06 TURB",
 "RJJJ J07 TURB",
-"RJJJ J08 TURB"
+"RJJJ J08 TURB",
+"RJJJ J09 TURB"
 ]
 },
 {
@@ -220,13 +222,14 @@
 "ws": false,
 "ts": false,
 "first": 1795860480,
-"last": 1795908000,
+"last": 1795920960,
 "n": 0,
 "sig": [
 "RJJJ J05 TURB",
 "RJJJ J06 TURB",
 "RJJJ J07 TURB",
 "RJJJ J08 TURB",
+"RJJJ J09 TURB",
 "RJJJ Q01 TURB",
 "RJJJ Q02 TURB"
 ]
@@ -234,11 +237,11 @@
 {
 "icao": "RCTP",
 "day": "20261128",
-"gmax": 20,
+"gmax": 21,
 "ws": true,
 "ts": false,
 "first": 1795900860,
-"last": 1795905060,
-"n": 5
+"last": 1795909620,
+"n": 12
 }
 ]

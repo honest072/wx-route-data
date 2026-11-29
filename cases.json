@@ -47,10 +47,11 @@
 "ws": false,
 "ts": false,
 "first": 1795911000,
-"last": 1795987200,
+"last": 1796001600,
 "n": 0,
 "sig": [
 "VTBB 05 TS",
+"VTBB 06 TS",
 "VVTS 1 TS",
 "VVTS 2 TS",
 "VVTS 3 TS"
@@ -73,8 +74,8 @@
 "ws": false,
 "ts": true,
 "first": 1795928400,
-"last": 1795982400,
-"n": 19
+"last": 1795989600,
+"n": 22
 },
 {
 "icao": "RKPC",
@@ -84,7 +85,7 @@
 "ts": false,
 "first": 1795910400,
 "last": 1795986000,
-"n": 17
+"n": 19
 },
 {
 "icao": "RCTP",
@@ -103,8 +104,8 @@
 "ws": false,
 "ts": true,
 "first": 1795914240,
-"last": 1795920840,
-"n": 10
+"last": 1795989240,
+"n": 11
 },
 {
 "icao": "ZSPD",

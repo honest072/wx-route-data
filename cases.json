@@ -6,10 +6,11 @@
 "ws": false,
 "ts": false,
 "first": 1795911000,
-"last": 1795925400,
+"last": 1795939800,
 "n": 0,
 "sig": [
-"VVTS 1 TS"
+"VVTS 1 TS",
+"VVTS 2 TS"
 ]
 },
 {
@@ -19,10 +20,11 @@
 "ws": false,
 "ts": false,
 "first": 1795911000,
-"last": 1795925400,
+"last": 1795939800,
 "n": 0,
 "sig": [
-"VVTS 1 TS"
+"VVTS 1 TS",
+"VVTS 2 TS"
 ]
 },
 {
@@ -48,12 +50,12 @@
 {
 "icao": "RCTP",
 "day": "20261129",
-"gmax": 23,
+"gmax": 25,
 "ws": true,
 "ts": false,
 "first": 1795910400,
-"last": 1795921200,
-"n": 10
+"last": 1795924800,
+"n": 17
 },
 {
 "icao": "PGSN",
@@ -63,7 +65,7 @@
 "ts": true,
 "first": 1795914240,
 "last": 1795920840,
-"n": 7
+"n": 9
 },
 {
 "icao": "ZSPD",

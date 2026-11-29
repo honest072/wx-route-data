@@ -46,9 +46,10 @@
 "ws": false,
 "ts": false,
 "first": 1795911000,
-"last": 1795954200,
+"last": 1795987200,
 "n": 0,
 "sig": [
+"VTBB 05 TS",
 "VVTS 1 TS",
 "VVTS 2 TS",
 "VVTS 3 TS"
@@ -82,7 +83,7 @@
 "ts": false,
 "first": 1795910400,
 "last": 1795971600,
-"n": 8
+"n": 10
 },
 {
 "icao": "RCTP",

@@ -44,8 +44,8 @@
 "ws": false,
 "ts": true,
 "first": 1795928400,
-"last": 1795928400,
-"n": 1
+"last": 1795932000,
+"n": 3
 },
 {
 "icao": "RKPC",
@@ -60,12 +60,12 @@
 {
 "icao": "RCTP",
 "day": "20261129",
-"gmax": 25,
+"gmax": 32,
 "ws": true,
 "ts": false,
 "first": 1795910400,
-"last": 1795928400,
-"n": 23
+"last": 1795932000,
+"n": 29
 },
 {
 "icao": "PGSN",

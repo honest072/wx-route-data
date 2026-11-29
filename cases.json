@@ -1,5 +1,71 @@
 [
 {
+"icao": "VVTS",
+"day": "20261129",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1795911000,
+"last": 1795925400,
+"n": 0,
+"sig": [
+"VVTS 1 TS"
+]
+},
+{
+"icao": "VVPQ",
+"day": "20261129",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1795911000,
+"last": 1795925400,
+"n": 0,
+"sig": [
+"VVTS 1 TS"
+]
+},
+{
+"icao": "VHHH",
+"day": "20261129",
+"gmax": 6,
+"ws": true,
+"ts": false,
+"first": 1795912200,
+"last": 1795912200,
+"n": 1
+},
+{
+"icao": "RKPC",
+"day": "20261129",
+"gmax": 6,
+"ws": true,
+"ts": false,
+"first": 1795910400,
+"last": 1795910400,
+"n": 1
+},
+{
+"icao": "RCTP",
+"day": "20261129",
+"gmax": 21,
+"ws": true,
+"ts": false,
+"first": 1795910400,
+"last": 1795914000,
+"n": 3
+},
+{
+"icao": "PGSN",
+"day": "20261129",
+"gmax": 30,
+"ws": false,
+"ts": true,
+"first": 1795914240,
+"last": 1795915500,
+"n": 3
+},
+{
 "icao": "ZSPD",
 "day": "20261128",
 "gmax": 0,
@@ -242,6 +308,6 @@
 "ts": false,
 "first": 1795900860,
 "last": 1795909620,
-"n": 12
+"n": 16
 }
 ]

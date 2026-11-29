@@ -40,12 +40,12 @@
 {
 "icao": "RPVM",
 "day": "20261129",
-"gmax": 11,
+"gmax": 13,
 "ws": false,
 "ts": true,
 "first": 1795928400,
-"last": 1795932000,
-"n": 3
+"last": 1795935600,
+"n": 6
 },
 {
 "icao": "RKPC",
@@ -64,8 +64,8 @@
 "ws": true,
 "ts": false,
 "first": 1795910400,
-"last": 1795932000,
-"n": 29
+"last": 1795935600,
+"n": 34
 },
 {
 "icao": "PGSN",

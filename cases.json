@@ -97,6 +97,29 @@
 "n": 21
 },
 {
+"icao": "RJCC",
+"day": "20261130",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796079600,
+"last": 1796094000,
+"n": 0,
+"sig": [
+"RJJJ U01 TS"
+]
+},
+{
+"icao": "PGUM",
+"day": "20261130",
+"gmax": 36,
+"ws": false,
+"ts": false,
+"first": 1796080140,
+"last": 1796080140,
+"n": 1
+},
+{
 "icao": "PGSN",
 "day": "20261130",
 "gmax": 33,

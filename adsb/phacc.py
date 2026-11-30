@@ -109,7 +109,10 @@ for key in sorted(set(byk_c) | set(byk_p)):
     e, src, w = choose(byk_c[key], byk_p[key], 'ten')
     if e: o.update(ten=e[1], e25=e[2], e75=e[3], eci=[e[4], e[5]]); st['ten'] = [e[0], src, w]
     x, src, w = choose(byk_c[key], byk_p[key], 'fds')
-    if x: o.update(fds=x[1], d25=x[2], d75=x[3], dn=x[0], dci=[x[4], x[5]]); st['fds'] = [x[0], src, w]
+    if x:
+        o.update(fds=x[1], d25=x[2], d75=x[3], dn=x[0], dci=[x[4], x[5]]); st['fds'] = [x[0], src, w]
+        hs = [r['fdh'] for r in (byk_c[key] if src == 'cur' else byk_p[key]) if r.get('fdh')]
+        if hs: o['fdh'] = int(statistics.median(hs))   # 최종 강하 시작 고도(FL) 중앙값 — 중간 고도 수평 비행 표현용
     c, src, w = choose(byk_c[key], byk_p[key], 'c10', need=3)
     if c: o.update(c10=c[1], c25=c[2], c75=c[3], cn=c[0], cci=[c[4], c[5]]); st['c10'] = [c[0], src, w]
     k, src, w = choose(byk_c[key], byk_p[key], 'toc', need=3)

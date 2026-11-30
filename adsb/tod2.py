@@ -57,6 +57,7 @@ for dd in sys.argv[1:]:
                         j -= 1
                     if fds is None: fds = tod
                     rec['fds'] = round((tl - P[fds][0]) / 60, 1)
+                    rec['fdh'] = int(round(P[fds][3] / 100))   # 최종 강하 시작 고도(FL)
                     f25 = next((i for i in range(land, -1, -1) if P[i][3] >= 25000), None)
                     if f25 is not None and mx >= 26000: rec['f25'] = round((tl - P[f25][0]) / 60, 1)
                     R[key]['tod' + grp].append(tm); R[key]['ten' + grp].append(em); R[key]['fl' + grp].append(mx)

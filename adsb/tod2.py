@@ -47,6 +47,18 @@ for dd in sys.argv[1:]:
                 if tod is not None and ten is not None and tod < ten < land and tod + 1 < len(P) and P[tod + 1][0] - P[tod][0] < 300:
                     tm, em = (tl - P[tod][0]) / 60, (tl - P[ten][0]) / 60
                     rec['tod'] = round(tm, 1); rec['ten'] = round(em, 1); rec['tl'] = int(tl)
+                    # 최종 강하 시작: 10,000ft 통과 지점에서 거슬러 올라가 15,000ft 이상에서 처음 만나는 수평 비행(±300ft, 2.5분 이상)의 끝
+                    # (일본발 인천행처럼 한국 공역 진입 때 중간 고도로 먼저 내려 수평 비행하는 편은 TOD보다 이 값이 체감 강하와 맞음)
+                    j = ten; fds = None
+                    while j > tod:
+                        k = j
+                        while k > 0 and abs(P[k - 1][3] - P[j][3]) <= 300: k -= 1
+                        if P[j][0] - P[k][0] >= 150 and P[j][3] >= 15000: fds = j; break
+                        j -= 1
+                    if fds is None: fds = tod
+                    rec['fds'] = round((tl - P[fds][0]) / 60, 1)
+                    f25 = next((i for i in range(land, -1, -1) if P[i][3] >= 25000), None)
+                    if f25 is not None and mx >= 26000: rec['f25'] = round((tl - P[f25][0]) / 60, 1)
                     R[key]['tod' + grp].append(tm); R[key]['ten' + grp].append(em); R[key]['fl' + grp].append(mx)
                     A['arr:' + d]['tod35' + grp].append(tm - (mx - 35000) / 1200); A['arr:' + d]['ten' + grp].append(em)
             st = next((i for i in range(len(P)) if P[i][3] <= 2000 and nm(P[i][1:3], AP[o]) <= 15), None)

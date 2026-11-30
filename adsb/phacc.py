@@ -13,7 +13,7 @@
 import json, gzip, glob, os, sys, math, statistics, collections, datetime as dt
 
 T737 = {'B738', 'B38M', 'B737', 'B739', 'B39M', 'B37M'}
-LIM = {'c10': (1.5, 15), 'toc': (5, 45), 'toc35': (5, 45), 'tod': (10, 70), 'tod35': (10, 70), 'ten': (5, 30)}
+LIM = {'c10': (1.5, 15), 'toc': (5, 45), 'toc35': (5, 45), 'tod': (10, 70), 'tod35': (10, 70), 'ten': (5, 30), 'fds': (10, 60), 'f25': (10, 60)}
 KST = dt.timezone(dt.timedelta(hours=9))
 
 
@@ -108,6 +108,8 @@ for key in sorted(set(byk_c) | set(byk_p)):
     if t: o.update(tod=t[1], p25=t[2], p75=t[3], n=t[0], tci=[t[4], t[5]]); st['tod'] = [t[0], src, w]
     e, src, w = choose(byk_c[key], byk_p[key], 'ten')
     if e: o.update(ten=e[1], e25=e[2], e75=e[3], eci=[e[4], e[5]]); st['ten'] = [e[0], src, w]
+    x, src, w = choose(byk_c[key], byk_p[key], 'fds')
+    if x: o.update(fds=x[1], d25=x[2], d75=x[3], dn=x[0], dci=[x[4], x[5]]); st['fds'] = [x[0], src, w]
     c, src, w = choose(byk_c[key], byk_p[key], 'c10', need=3)
     if c: o.update(c10=c[1], c25=c[2], c75=c[3], cn=c[0], cci=[c[4], c[5]]); st['c10'] = [c[0], src, w]
     k, src, w = choose(byk_c[key], byk_p[key], 'toc', need=3)
@@ -133,6 +135,8 @@ for key in sorted(set(bya_c) | set(bya_p)):
         t, _, _ = choose(bya_c[key], bya_p[key], 'tod35', nd); e, _, _ = choose(bya_c[key], bya_p[key], 'ten')
         if t: o.update(tod35=t[1], p25=round(t[2] - t[1], 1), p75=round(t[3] - t[1], 1), n=t[0], tci=[round(t[4] - t[1], 1), round(t[5] - t[1], 1)])
         if e: o.update(ten=e[1], e25=e[2], e75=e[3], eci=[e[4], e[5]])
+        x, _, _ = choose(bya_c[key], bya_p[key], 'fds')
+        if x: o.update(fds=x[1], d25=x[2], d75=x[3], dn=x[0], dci=[x[4], x[5]])
     if o: pfa[key] = o
 json.dump(pfx, open('pfx2.json', 'w'), ensure_ascii=False); json.dump(pfa, open('pfa2.json', 'w'), ensure_ascii=False)
 
@@ -182,12 +186,12 @@ for key, rs in sorted(byk_c.items()):
     ap = key.split('-')[1]
     if ap not in pfr['ap']: continue
     H = pfr['ap'][ap]['H']; A, B = split(rs, H)
-    ta, tb = blk(A, 'tod'), blk(B, 'tod'); ea, eb = blk(A, 'ten'), blk(B, 'ten')
+    ta, tb = blk(A, 'tod'), blk(B, 'tod'); ea, eb = blk(A, 'ten'), blk(B, 'ten'); fa, fb = blk(A, 'fds'), blk(B, 'fds')
     if (ta and tb) or (ea and eb):
-        pfr['rt'][key] = {'H': H, 'a': {**({'tod': ta[1], 'n': ta[0]} if ta else {}), **({'ten': ea[1], 'en': ea[0]} if ea else {})},
-                          'b': {**({'tod': tb[1], 'n': tb[0]} if tb else {}), **({'ten': eb[1], 'en': eb[0]} if eb else {})}}
+        pfr['rt'][key] = {'H': H, 'a': {**({'tod': ta[1], 'n': ta[0]} if ta else {}), **({'ten': ea[1], 'en': ea[0]} if ea else {}), **({'fds': fa[1], 'dn': fa[0]} if fa else {})},
+                          'b': {**({'tod': tb[1], 'n': tb[0]} if tb else {}), **({'ten': eb[1], 'en': eb[0]} if eb else {}), **({'fds': fb[1], 'dn': fb[0]} if fb else {})}}
         x = pfr['rt'][key]
-        log.append(f"노선 {key}: TOD a {x['a'].get('tod')}(n{x['a'].get('n')}) / b {x['b'].get('tod')}(n{x['b'].get('n')}) · 강하 a {x['a'].get('ten')} / b {x['b'].get('ten')}")
+        log.append(f"노선 {key}: TOD a {x['a'].get('tod')}(n{x['a'].get('n')}) / b {x['b'].get('tod')}(n{x['b'].get('n')}) · 최종 강하 a {x['a'].get('fds')} / b {x['b'].get('fds')} · 10,000ft a {x['a'].get('ten')} / b {x['b'].get('ten')}")
 json.dump(pfr, open('pfr.json', 'w'), ensure_ascii=False)
 json.dump({'v': 1, 'season': [str(s0), str(s1), sk], 'prev': [str(p0), str(p1)], 'nAll': len(store), 'nCur': len(cur), 'nPrev': len(prv), 'routes': stat},
           open('phstat.json', 'w'), ensure_ascii=False)

@@ -21,10 +21,11 @@
 "ws": false,
 "ts": false,
 "first": 1796060700,
-"last": 1796075100,
+"last": 1796089500,
 "n": 0,
 "sig": [
-"VHHK 1 TURB"
+"VHHK 1 TURB",
+"VHHK 2 TURB"
 ]
 },
 {
@@ -34,10 +35,11 @@
 "ws": false,
 "ts": false,
 "first": 1796060700,
-"last": 1796075100,
+"last": 1796089500,
 "n": 0,
 "sig": [
-"VHHK 1 TURB"
+"VHHK 1 TURB",
+"VHHK 2 TURB"
 ]
 },
 {

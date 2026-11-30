@@ -1,5 +1,28 @@
 [
 {
+"icao": "RPLL",
+"day": "20261130",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1795998360,
+"last": 1796012760,
+"n": 0,
+"sig": [
+"RPHI A01 TS"
+]
+},
+{
+"icao": "RKPC",
+"day": "20261130",
+"gmax": 4,
+"ws": true,
+"ts": false,
+"first": 1796000400,
+"last": 1796000400,
+"n": 1
+},
+{
 "icao": "ZSPD",
 "day": "20261129",
 "gmax": 0,

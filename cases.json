@@ -1,5 +1,18 @@
 [
 {
+"icao": "WBKK",
+"day": "20261130",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796052300,
+"last": 1796063400,
+"n": 0,
+"sig": [
+"WBFC 4 TS"
+]
+},
+{
 "icao": "RPVM",
 "day": "20261130",
 "gmax": 16,
@@ -48,8 +61,8 @@
 "ws": true,
 "ts": false,
 "first": 1796000400,
-"last": 1796047200,
-"n": 18
+"last": 1796050800,
+"n": 20
 },
 {
 "icao": "ZSPD",

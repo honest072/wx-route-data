@@ -47,11 +47,12 @@
 "ws": false,
 "ts": false,
 "first": 1796012760,
-"last": 1796055960,
+"last": 1796070360,
 "n": 0,
 "sig": [
 "RPHI A02 TS",
-"RPHI A04 TS"
+"RPHI A04 TS",
+"RPHI A05 TS"
 ]
 },
 {
@@ -62,7 +63,7 @@
 "ts": false,
 "first": 1796000400,
 "last": 1796050800,
-"n": 20
+"n": 21
 },
 {
 "icao": "ZSPD",

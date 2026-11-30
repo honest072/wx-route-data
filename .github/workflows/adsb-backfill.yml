@@ -4,7 +4,7 @@ name: adsb-backfill
 on:
   push:                      # 첫 채움: 이 브랜치에 올리면 이번 동계 시즌(10.25~어제) 자동 실행
     branches: [phase-archive]
-    paths: ['.github/workflows/adsb-backfill.yml']
+    paths: ['.github/workflows/adsb-backfill.yml']   # (병합 후에는 Actions 화면에서 수동 실행)
   workflow_dispatch:
     inputs:
       start:
@@ -36,12 +36,16 @@ jobs:
         working-directory: adsb
         run: |
           d=${{ inputs.start || '2026-10-25' }}; end=${{ inputs.end }}; [ -z "$end" ] && end=$(date -u -d '-2 day' +%F); echo '[]' > acc.json
-          while [ "$(date -d "$d" +%s)" -le "$(date -d "$end" +%s)" ]; do
-            DD=$(date -d "$d" +%Y.%m.%d); D="d$(date -d "$d" +%m%d)"
-            bash grab.sh "$DD" || echo "$DD 받기 실패"
-            python3 -I tod2.py "$D" > /dev/null && python3 -I -c "import json;a=json.load(open('acc.json'));a+=json.load(open('phev_new.json'));json.dump(a,open('acc.json','w'))"
-            rm -rf "$D"; echo "$DD 누적 $(python3 -I -c "import json;print(len(json.load(open('acc.json'))))")"
-            d=$(date -d "$d +1 day" +%F)
+          DAYS=(); while [ "$(date -d "$d" +%s)" -le "$(date -d "$end" +%s)" ]; do DAYS+=("$d"); d=$(date -d "$d +1 day" +%F); done
+          for ((i=0;i<${#DAYS[@]};i+=3)); do                      # 3일씩 동시에 받고, 추출 후 바로 지움(디스크·시간 절약)
+            B=("${DAYS[@]:i:3}")
+            printf '%s\n' "${B[@]}" | xargs -P 3 -I{} sh -c 'bash grab.sh $(date -d {} +%Y.%m.%d) || true'
+            for x in "${B[@]}"; do
+              D="d$(date -d "$x" +%m%d)"
+              python3 -I tod2.py "$D" > /dev/null && python3 -I -c "import json;a=json.load(open('acc.json'));a+=json.load(open('phev_new.json'));json.dump(a,open('acc.json','w'))"
+              rm -rf "$D"
+            done
+            echo "${B[-1]} 까지 누적 $(python3 -I -c "import json;print(len(json.load(open('acc.json'))))")"
           done
           mv acc.json phev_new.json
           python3 -I phacc.py | tee phacc.log

@@ -6,10 +6,24 @@
 "ws": false,
 "ts": false,
 "first": 1795998360,
-"last": 1796012760,
+"last": 1796027160,
 "n": 0,
 "sig": [
-"RPHI A01 TS"
+"RPHI A01 TS",
+"RPHI A02 TS"
+]
+},
+{
+"icao": "RPLC",
+"day": "20261130",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796012760,
+"last": 1796027160,
+"n": 0,
+"sig": [
+"RPHI A02 TS"
 ]
 },
 {
@@ -19,8 +33,8 @@
 "ws": true,
 "ts": false,
 "first": 1796000400,
-"last": 1796007600,
-"n": 4
+"last": 1796011200,
+"n": 7
 },
 {
 "icao": "ZSPD",

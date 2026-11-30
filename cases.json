@@ -7,7 +7,7 @@
 "ts": true,
 "first": 1796018400,
 "last": 1796040000,
-"n": 10,
+"n": 11,
 "sig": [
 "RPHI A03 TS"
 ]
@@ -19,11 +19,12 @@
 "ws": false,
 "ts": false,
 "first": 1795998360,
-"last": 1796027160,
+"last": 1796055960,
 "n": 0,
 "sig": [
 "RPHI A01 TS",
-"RPHI A02 TS"
+"RPHI A02 TS",
+"RPHI A04 TS"
 ]
 },
 {
@@ -33,10 +34,11 @@
 "ws": false,
 "ts": false,
 "first": 1796012760,
-"last": 1796027160,
+"last": 1796055960,
 "n": 0,
 "sig": [
-"RPHI A02 TS"
+"RPHI A02 TS",
+"RPHI A04 TS"
 ]
 },
 {
@@ -46,8 +48,8 @@
 "ws": true,
 "ts": false,
 "first": 1796000400,
-"last": 1796032800,
-"n": 17
+"last": 1796047200,
+"n": 18
 },
 {
 "icao": "ZSPD",

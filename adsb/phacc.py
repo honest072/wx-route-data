@@ -200,3 +200,24 @@ json.dump({'v': 1, 'season': [str(s0), str(s1), sk], 'prev': [str(p0), str(p1)],
           open('phstat.json', 'w'), ensure_ascii=False)
 open('phrw.log', 'w').write('\n'.join(log))
 print(f'시즌 {s0}~ {sk}: 이번 시즌 {len(cur)}편 / 지난 같은 시즌({p0}~{p1}) {len(prv)}편 · 노선 {len(pfx)} · 공항 {len(pfa)} · 활주로 비교 공항 {len(pfr["ap"])} 노선 {len(pfr["rt"])}')
+
+# ── 자체 검증: 최근 7일 7C 편을 그 이전 자료(이번 시즌)로 예측했을 때 오차 — 매주 누적(phver.json) ──
+try:
+    cut = today - dt.timedelta(days=7)
+    tr = [r for r in cur if day(r) < cut]; te = [r for r in cur if day(r) >= cut and (r.get('cs') or '').startswith('JJA')]
+    bk = collections.defaultdict(list)
+    for r in tr: bk[r['k']].append(r)
+    res = {}
+    for m in ('tod', 'fds', 'ten', 'c10'):
+        E = []
+        for r in te:
+            v = vals(bk[r['k']], m)
+            if len(v) < 10 or r.get(m) is None or not (LIM[m][0] <= r[m] <= LIM[m][1]): continue
+            E.append(abs(r[m] - statistics.median(v)))
+        if E: res[m] = {'n': len(E), 'mae': round(statistics.mean(E), 1), 'w3': round(sum(e <= 3 for e in E) / len(E) * 100), 'w5': round(sum(e <= 5 for e in E) / len(E) * 100)}
+    try: H = json.load(open('prev/phver.json'))
+    except Exception: H = []
+    H = [h for h in H if h.get('d') != str(today)] + [{'d': str(today), **res}]
+    json.dump(H[-104:], open('phver.json', 'w'), ensure_ascii=False)
+    print('자체 검증(최근 7일 7C편):', res)
+except Exception as e: print('자체 검증 실패', e)

@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p pub && cp adsb/app.json adsb/rwy.json adsb/shear.json adsb/obs.json adsb/pfx_app.json adsb/pfa_app.json adsb/route.json adsb/rprof.json adsb/apops.json adsb/apev.json adsb/tod2.log adsb/pfr.json adsb/phstat.json adsb/phrw.log pub/ 2>/dev/null || true
+          mkdir -p pub && cp adsb/app.json adsb/rwy.json adsb/shear.json adsb/obs.json adsb/pfx_app.json adsb/pfa_app.json adsb/route.json adsb/rprof.json adsb/apops.json adsb/apev.json adsb/tod2.log adsb/pfr.json adsb/phstat.json adsb/phrw.log adsb/phver.json pub/ 2>/dev/null || true
           mkdir -p pub/phev && cp adsb/phev/*.json.gz pub/phev/ 2>/dev/null || true   # 편별 단계 시각 누적(지우지 않음)
           cd pub
           git init -b adsb

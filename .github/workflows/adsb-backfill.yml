@@ -55,7 +55,7 @@ jobs:
         run: |
           cd adsb/prev
           mkdir -p phev && cp ../phev/*.json.gz phev/
-          cp ../pfr.json ../phstat.json ../phrw.log . 2>/dev/null || true
+          cp ../pfr.json ../phstat.json ../phrw.log ../phver.json . 2>/dev/null || true
           git config user.name "wx-bot"; git config user.email "wx-bot@users.noreply.github.com"
           git add -A
           git commit -q -m "phev backfill ${{ inputs.start || '2026-10-25' }}~${{ inputs.end || 'yesterday' }}" || { echo "변경 없음"; exit 0; }

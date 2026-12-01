@@ -12,6 +12,13 @@ T737 = {'B738', 'B38M', 'B737', 'B739', 'B39M', 'B37M'}
 R = collections.defaultdict(lambda: collections.defaultdict(list))   # 노선
 A = collections.defaultdict(lambda: collections.defaultdict(list))   # 공항
 seen = set(); nseg = 0
+FL = []   # 편별 기록(누적 아카이브용): phacc.py가 합침
+import math as _m
+def _hd(pts):
+    if len(pts) < 3: return None
+    a, b = pts[0], pts[-1]
+    if nm(a, b) < 1.5: return None
+    return round((_m.degrees(proc._brg(a, b)) % 360))
 for dd in sys.argv[1:]:
     for fp in glob.glob(os.path.join(dd, '**', 'trace_full_*'), recursive=True):
         try: js = proc.load(fp)
@@ -28,6 +35,10 @@ for dd in sys.argv[1:]:
             seen.add(sid); nseg += 1
             mx = max(a for *_, a in P)
             if mx < 12000: continue
+            rec = {'k': key, 'ic': js.get('icao', ''), 'cs': next((p['cs'] for p in seg if p['cs']), ''), 'ty': typ, 't0': int(P[0][0]), 'fl': int(round(mx / 100))}
+            ar = [(la, lo) for _, la, lo, a in P[-200:] if 300 <= a <= 3000 and nm((la, lo), AP[d]) <= 12]
+            dp = [(la, lo) for _, la, lo, a in P[:200] if 300 <= a <= 3000 and nm((la, lo), AP[o]) <= 10]
+            rec['ra'] = _hd(ar); rec['rd'] = _hd(dp)
             land = next((i for i in range(len(P) - 1, -1, -1) if P[i][3] <= 2000 and nm(P[i][1:3], AP[d]) <= 15), None)
             if land is not None:
                 tl = P[land][0]
@@ -35,6 +46,20 @@ for dd in sys.argv[1:]:
                 ten = next((i for i in range(land, -1, -1) if P[i][3] >= 10000), None)
                 if tod is not None and ten is not None and tod < ten < land and tod + 1 < len(P) and P[tod + 1][0] - P[tod][0] < 300:
                     tm, em = (tl - P[tod][0]) / 60, (tl - P[ten][0]) / 60
+                    rec['tod'] = round(tm, 1); rec['ten'] = round(em, 1); rec['tl'] = int(tl)
+                    # 최종 강하 시작: 10,000ft 통과 지점에서 거슬러 올라가 15,000ft 이상에서 처음 만나는 수평 비행(±300ft, 2.5분 이상)의 끝
+                    # (일본발 인천행처럼 한국 공역 진입 때 중간 고도로 먼저 내려 수평 비행하는 편은 TOD보다 이 값이 체감 강하와 맞음)
+                    j = ten; fds = None
+                    while j > tod:
+                        k = j
+                        while k > 0 and abs(P[k - 1][3] - P[j][3]) <= 300: k -= 1
+                        if P[j][0] - P[k][0] >= 150 and P[j][3] >= 15000: fds = j; break
+                        j -= 1
+                    if fds is None: fds = tod
+                    rec['fds'] = round((tl - P[fds][0]) / 60, 1)
+                    rec['fdh'] = int(round(P[fds][3] / 100))   # 최종 강하 시작 고도(FL)
+                    f25 = next((i for i in range(land, -1, -1) if P[i][3] >= 25000), None)
+                    if f25 is not None and mx >= 26000: rec['f25'] = round((tl - P[f25][0]) / 60, 1)
                     R[key]['tod' + grp].append(tm); R[key]['ten' + grp].append(em); R[key]['fl' + grp].append(mx)
                     A['arr:' + d]['tod35' + grp].append(tm - (mx - 35000) / 1200); A['arr:' + d]['ten' + grp].append(em)
             st = next((i for i in range(len(P)) if P[i][3] <= 2000 and nm(P[i][1:3], AP[o]) <= 15), None)
@@ -44,10 +69,13 @@ for dd in sys.argv[1:]:
                 toc = next((i for i in range(st, len(P)) if P[i][3] >= mx - 1000), None)
                 if up10 and toc and P[up10][0] - t0 < 1800 and (up10 == st or P[up10][0] - P[up10 - 1][0] < 240):
                     cm = (P[up10][0] - t0) / 60
+                    rec['c10'] = round(cm, 1); rec['tt'] = int(t0)
                     R[key]['c10' + grp].append(cm); A['dep:' + o]['c10' + grp].append(cm)
                     if P[toc][0] - P[toc - 1][0] < 300:
                         tc = (P[toc][0] - t0) / 60
+                        rec['toc'] = round(tc, 1)
                         R[key]['toc' + grp].append(tc); A['dep:' + o]['toc35' + grp].append(tc - (mx - 35000) / 1500)
+            if any(x in rec for x in ('tod', 'c10')): FL.append(rec)
 
 import math
 def q(v):
@@ -83,6 +111,7 @@ for key, d in sorted(A.items()):
         if e: o.update(ten=e[1], e25=e[2], e75=e[3], eci=[e[4], e[5]])
     if o: pfa[key] = o
 json.dump(pfx, open('pfx2.json', 'w'), ensure_ascii=False); json.dump(pfa, open('pfa2.json', 'w'), ensure_ascii=False)
+json.dump(FL, open('phev_new.json', 'w'), separators=(',', ':'))
 print('segments', nseg, 'routes', len(pfx), 'airports', len(pfa))
 for k, o in pfx.items(): print(f"{k:8} c10 {o.get('c10','-')}(n{o.get('cn',0)}) toc {o.get('toc','-')}(n{o.get('kn',0)}) TOD {o.get('tod','-')}(n{o.get('n',0)}) ten {o.get('ten','-')}")
 for k, o in pfa.items(): print(k, o)

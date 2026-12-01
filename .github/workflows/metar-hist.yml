@@ -1,0 +1,30 @@
+name: metar-hist
+# 지난 METAR 바람(IEM 공개 아카이브) → wxlog 브랜치 metarh/ (지우지 않음) — 활주로 방향 예측 검증용
+on:
+  push:                      # 첫 채움(하계 2026 시작~어제)
+    branches: [phase-archive]
+    paths: ['.github/workflows/metar-hist.yml']
+  workflow_dispatch:
+    inputs:
+      start: {description: '시작일(YYYY-MM-DD)', required: true}
+      end: {description: '끝일(YYYY-MM-DD)', required: true}
+permissions:
+  contents: write
+concurrency:
+  group: wxlog
+  cancel-in-progress: false
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: git clone --depth 1 -b wxlog https://github.com/${GITHUB_REPOSITORY}.git out
+      - run: python -I pipeline/metarhist.py out ${{ inputs.start || '2026-03-29' }} ${{ inputs.end || '' }}$( [ -z "${{ inputs.end }}" ] && date -u -d '-1 day' +%F )
+      - env: {GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: |
+          cd out; git config user.name "wx-bot"; git config user.email "wx-bot@users.noreply.github.com"
+          git add -A; git diff --cached --quiet && exit 0
+          git commit -q -m "metarh $(date -u +%F)"; git push https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git HEAD:wxlog

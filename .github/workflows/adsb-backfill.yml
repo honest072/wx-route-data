@@ -1,0 +1,62 @@
+name: adsb-backfill
+# 지난 기간 항적 → 편별 단계 시각(phev) 누적만 채움. 앱 자료(app.json)는 다음 주간 실행 때 시즌 누적 기준으로 다시 만들어짐
+# 사용: Actions → adsb-backfill → start/end(YYYY-MM-DD, 한 번에 40일 이내 권장 — 하루 3~10분)
+on:
+  push:                      # 첫 채움: 이 브랜치에 올리면 이번 동계 시즌(10.25~어제) 자동 실행
+    branches: [phase-archive]
+    paths: ['.github/workflows/adsb-backfill.yml']   # (병합 후에는 Actions 화면에서 수동 실행)
+  workflow_dispatch:
+    inputs:
+      start:
+        description: '시작일(YYYY-MM-DD, UTC)'
+        required: true
+      end:
+        description: '끝일(YYYY-MM-DD, UTC)'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adsb
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: 기존 adsb 브랜치(누적분 포함)
+        run: git clone --depth 1 -b adsb https://github.com/${GITHUB_REPOSITORY}.git adsb/prev
+      - name: 하루씩 받기 → 단계 시각 추출 → 지우기
+        working-directory: adsb
+        run: |
+          d=${{ inputs.start || '2026-10-25' }}; end=${{ inputs.end }}; [ -z "$end" ] && end=$(date -u -d '-2 day' +%F); echo '[]' > acc.json
+          DAYS=(); while [ "$(date -d "$d" +%s)" -le "$(date -d "$end" +%s)" ]; do DAYS+=("$d"); d=$(date -d "$d +1 day" +%F); done
+          for ((i=0;i<${#DAYS[@]};i+=3)); do                      # 3일씩 동시에 받고, 추출 후 바로 지움(디스크·시간 절약)
+            B=("${DAYS[@]:i:3}")
+            printf '%s\n' "${B[@]}" | xargs -P 3 -I{} sh -c 'bash grab.sh $(date -d {} +%Y.%m.%d) || true'
+            for x in "${B[@]}"; do
+              D="d$(date -d "$x" +%m%d)"
+              python3 -I tod2.py "$D" > /dev/null && python3 -I -c "import json;a=json.load(open('acc.json'));a+=json.load(open('phev_new.json'));json.dump(a,open('acc.json','w'))"
+              rm -rf "$D"
+            done
+            echo "${B[-1]} 까지 누적 $(python3 -I -c "import json;print(len(json.load(open('acc.json'))))")"
+          done
+          mv acc.json phev_new.json
+          python3 -I phacc.py | tee phacc.log
+      - name: 올리기(adsb 브랜치에 누적분만 추가)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd adsb/prev
+          mkdir -p phev && cp ../phev/*.json.gz phev/
+          cp ../pfr.json ../phstat.json ../phrw.log ../phver.json . 2>/dev/null || true
+          git config user.name "wx-bot"; git config user.email "wx-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "phev backfill ${{ inputs.start || '2026-10-25' }}~${{ inputs.end || 'yesterday' }}" || { echo "변경 없음"; exit 0; }
+          git push https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git HEAD:adsb

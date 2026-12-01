@@ -48,10 +48,11 @@
 "ws": false,
 "ts": false,
 "first": 1796145000,
-"last": 1796159400,
+"last": 1796173800,
 "n": 0,
 "sig": [
-"VVTS 1 TS"
+"VVTS 1 TS",
+"VVTS 2 TS"
 ]
 },
 {

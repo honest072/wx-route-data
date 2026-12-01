@@ -15,12 +15,22 @@
 {
 "icao": "RPVM",
 "day": "20261201",
-"gmax": 12,
+"gmax": 21,
 "ws": false,
 "ts": true,
 "first": 1796094000,
-"last": 1796094000,
-"n": 1
+"last": 1796101200,
+"n": 2
+},
+{
+"icao": "PGUM",
+"day": "20261201",
+"gmax": 40,
+"ws": false,
+"ts": false,
+"first": 1796102040,
+"last": 1796102400,
+"n": 2
 },
 {
 "icao": "ZSPD",

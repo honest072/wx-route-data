@@ -6,11 +6,12 @@
 "ws": false,
 "ts": false,
 "first": 1796095800,
-"last": 1796124600,
+"last": 1796139000,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
-"ZSHA 2 TURB"
+"ZSHA 2 TURB",
+"ZSHA 3 TURB"
 ]
 },
 {
@@ -20,11 +21,22 @@
 "ws": false,
 "ts": true,
 "first": 1796110200,
-"last": 1796115600,
+"last": 1796139000,
 "n": 4,
 "sig": [
-"WBFC 5 TS"
+"WBFC 5 TS",
+"WBFC 8 TS"
 ]
+},
+{
+"icao": "VVTS",
+"day": "20261201",
+"gmax": 11,
+"ws": false,
+"ts": true,
+"first": 1796121000,
+"last": 1796121000,
+"n": 1
 },
 {
 "icao": "VHHH",

@@ -26,7 +26,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: 이전 누적 자료(대표 경로용 편별 값)
-        run: git clone --depth 1 -b adsb https://github.com/${GITHUB_REPOSITORY}.git adsb/prev || true
+        run: |
+          git clone --depth 1 -b adsb https://github.com/${GITHUB_REPOSITORY}.git adsb/prev || true
+          # 편별 누적(phev)이 없으면 보존 브랜치(archive-adsb, 강제 덮어쓰기 안 함)에서 복구
+          if ! ls adsb/prev/phev/*.json.gz >/dev/null 2>&1; then
+            git clone --depth 1 -b archive-adsb https://github.com/${GITHUB_REPOSITORY}.git /tmp/arc && mkdir -p adsb/prev/phev && cp /tmp/arc/phev/*.json.gz adsb/prev/phev/ || true
+            cp -n /tmp/arc/phver.json adsb/prev/ 2>/dev/null || true
+          fi
       - name: 공항 기상 보관분(복행·홀딩·회항과 짝지을 METAR)
         run: git clone --depth 1 -b wxlog https://github.com/${GITHUB_REPOSITORY}.git adsb/wx || true
       - name: 항적 받기·계산
@@ -43,3 +49,8 @@ jobs:
           git add -A
           git commit -q -m "adsb $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -f https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git adsb
+          # 보존 브랜치에도 누적분 반영(이력 유지, 강제 덮어쓰기 없음)
+          cd .. && git clone --depth 1 -b archive-adsb https://github.com/${GITHUB_REPOSITORY}.git arc && cd arc
+          mkdir -p phev && cp ../pub/phev/*.json.gz phev/ 2>/dev/null; cp ../pub/phver.json ../pub/pfr.json ../pub/phstat.json . 2>/dev/null || true
+          git config user.name "wx-bot"; git config user.email "wx-bot@users.noreply.github.com"
+          git add -A && (git diff --cached --quiet || (git commit -q -m "archive $(date -u +%F)" && git push https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git HEAD:archive-adsb)) || true

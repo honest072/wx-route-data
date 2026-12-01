@@ -41,6 +41,19 @@
 "n": 1
 },
 {
+"icao": "VVCR",
+"day": "20261201",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796145000,
+"last": 1796159400,
+"n": 0,
+"sig": [
+"VVTS 1 TS"
+]
+},
+{
 "icao": "VHHH",
 "day": "20261201",
 "gmax": 9,

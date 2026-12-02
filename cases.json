@@ -1,19 +1,30 @@
 [
 {
+"icao": "RPVM",
+"day": "20261202",
+"gmax": 8,
+"ws": false,
+"ts": true,
+"first": 1796169600,
+"last": 1796169600,
+"n": 1
+},
+{
 "icao": "ZSPD",
 "day": "20261201",
 "gmax": 0,
 "ws": false,
 "ts": false,
 "first": 1796095800,
-"last": 1796167800,
+"last": 1796182200,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
 "ZSHA 2 TURB",
 "ZSHA 3 TURB",
 "ZSHA 4 TURB",
-"ZSHA 5 TURB"
+"ZSHA 5 TURB",
+"ZSHA 6 TURB"
 ]
 },
 {
@@ -72,8 +83,8 @@
 "ws": false,
 "ts": true,
 "first": 1796094000,
-"last": 1796116980,
-"n": 5
+"last": 1796166000,
+"n": 6
 },
 {
 "icao": "PGUM",

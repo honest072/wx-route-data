@@ -1,5 +1,18 @@
 [
 {
+"icao": "VVCR",
+"day": "20261203",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796257200,
+"last": 1796271600,
+"n": 0,
+"sig": [
+"VVTS 1 TS"
+]
+},
+{
 "icao": "ZSPD",
 "day": "20261202",
 "gmax": 0,

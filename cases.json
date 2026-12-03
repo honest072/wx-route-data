@@ -6,11 +6,12 @@
 "ws": false,
 "ts": false,
 "first": 1796268600,
-"last": 1796297400,
+"last": 1796311800,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
-"ZSHA 2 TURB"
+"ZSHA 2 TURB",
+"ZSHA 3 TURB"
 ]
 },
 {
@@ -34,10 +35,11 @@
 "ws": false,
 "ts": false,
 "first": 1796279700,
-"last": 1796290500,
+"last": 1796301300,
 "n": 0,
 "sig": [
-"WBFC 5 TS"
+"WBFC 5 TS",
+"WBFC 7 TS"
 ]
 },
 {
@@ -60,8 +62,8 @@
 "ws": false,
 "ts": true,
 "first": 1796277600,
-"last": 1796284800,
-"n": 3,
+"last": 1796295600,
+"n": 7,
 "sig": [
 "RPHI B02 TS"
 ]

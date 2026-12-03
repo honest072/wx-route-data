@@ -37,9 +37,10 @@
 "ws": false,
 "ts": false,
 "first": 1796279700,
-"last": 1796312100,
+"last": 1796344200,
 "n": 0,
 "sig": [
+"WBFC 11 TS",
 "WBFC 5 TS",
 "WBFC 7 TS",
 "WBFC 8 TS"
@@ -76,7 +77,7 @@
 "ts": true,
 "first": 1796277600,
 "last": 1796331600,
-"n": 19,
+"n": 21,
 "sig": [
 "RPHI B02 TS",
 "RPHI B03 TS",
@@ -95,6 +96,19 @@
 "n": 0,
 "sig": [
 "RJJJ W01 TS"
+]
+},
+{
+"icao": "RJAA",
+"day": "20261203",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796336820,
+"last": 1796351220,
+"n": 0,
+"sig": [
+"RJJJ Y02 TURB"
 ]
 },
 {

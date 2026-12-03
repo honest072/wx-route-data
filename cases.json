@@ -6,13 +6,14 @@
 "ws": false,
 "ts": false,
 "first": 1796268600,
-"last": 1796326200,
+"last": 1796340600,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
 "ZSHA 2 TURB",
 "ZSHA 3 TURB",
-"ZSHA 5 TURB"
+"ZSHA 5 TURB",
+"ZSHA 6 TURB"
 ]
 },
 {
@@ -74,12 +75,13 @@
 "ws": false,
 "ts": true,
 "first": 1796277600,
-"last": 1796324400,
-"n": 16,
+"last": 1796331600,
+"n": 19,
 "sig": [
 "RPHI B02 TS",
 "RPHI B03 TS",
-"RPHI B04 TS"
+"RPHI B04 TS",
+"RPHI B05 TS"
 ]
 },
 {

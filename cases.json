@@ -1,5 +1,31 @@
 [
 {
+"icao": "ZSPD",
+"day": "20261203",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796268600,
+"last": 1796283000,
+"n": 0,
+"sig": [
+"ZSHA 1 TURB"
+]
+},
+{
+"icao": "ZMCK",
+"day": "20261203",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796266800,
+"last": 1796281200,
+"n": 0,
+"sig": [
+"ZMUB 02 TURB"
+]
+},
+{
 "icao": "VVCR",
 "day": "20261203",
 "gmax": 0,
@@ -10,6 +36,19 @@
 "n": 0,
 "sig": [
 "VVTS 1 TS"
+]
+},
+{
+"icao": "RJCC",
+"day": "20261203",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796274060,
+"last": 1796288460,
+"n": 0,
+"sig": [
+"RJJJ W01 TS"
 ]
 },
 {

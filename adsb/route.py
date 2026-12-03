@@ -9,6 +9,8 @@
 - 정제: 경로 길이 > 대권×1.35+40NM 제외(두 구간이 이어진 항적), 중앙 경로에서 평균 12NM 넘게 벗어난 편 제외(기상 회피·관제 지시)
 - 두 갈래 노선: 편들을 2묶음으로 나눠 작은 묶음이 35% 이상이고 두 묶음이 15NM 넘게 떨어져 있으면 큰 묶음을 대표로, 갈래 비율(lanes)을 함께 기록
 - 양끝 4%는 비움(활주로 방향에 따라 갈리는 이착륙 구간) — 앱이 공항 좌표로 잇는다
+- 완화 단계(2026-12-03): 엄격 기준(1편 관측 칸 40%)으로 8편이 안 되면 25%로 낮춰 다시 계산. 737 결과가 있으면 다른 기종은 섞지 않고,
+  3편 이상 관측된 칸은 직선으로 메우지 않고 실측 중앙값을 씀. 결과는 최고 'part'(relax:1 표시) — 'ok'로 올리지 않음
 """
 import sys, os, glob, json, math, statistics, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +20,7 @@ from proc import nm, AP, _atxt, _dest, _brg
 T737 = {'B738', 'B38M', 'B737', 'B739', 'B39M', 'B37M'}
 NB, LO, HI = 40, 0.04, 0.96
 NEED, COV = 12, 0.8
+MINOBS = (0.4, 0.25)   # 1편 관측 칸 기준: 엄격(40%) → 해상 노선 완화(25%, 결과는 최고 'part')
 
 
 def season_start(d):
@@ -93,14 +96,15 @@ def two_groups(P):
     return (G1, G2) if len(G1) >= len(G2) else (G2, G1)
 
 
-def build(P):
+def build(P, relax=False):
     P0 = P
     c0 = consensus(P, max(4, int(len(P) * 0.3)))
     keep = [q for q in P if dev(q, c0) <= 12]
     if len(keep) >= max(8, len(P) * 0.5):
         P = keep
     cnt = [sum(q[i] is not None for q in P) for i in range(NB)]
-    raw = consensus(P, max(4, int(max(cnt) * 0.25)))   # 칸별 기준: 가장 많이 관측된 칸의 25% 이상
+    # 칸별 기준: 가장 많이 관측된 칸의 25% 이상. 완화 단계는 3편 이상 관측된 칸이면 사용(해상 공백을 직선으로 메우기보다 실측 우선)
+    raw = consensus(P, max(3, int(max(cnt) * 0.08)) if relax else max(4, int(max(cnt) * 0.25)))
     c = fill(smooth(raw))
     cov = sum(v is not None for v in raw) / NB          # 실제 관측으로 덮인 칸(채운 칸 제외)
     k = [i for i, v in enumerate(raw) if v is not None]; g = run = 0
@@ -166,23 +170,27 @@ def main(dirs, today=None):
     out = {}; days_all = max(1, (today - s0).days + 1)
     for key, F in sorted(store.items()):
         a, b = key.split('-'); A, B = AP[a], AP[b]; L = nm(A, B)
-        rows = list(F.values()); res = None
-        for only737 in (True, False):
-            for W in [14, 28, 42, 56, 84, 120, 183]:
-                W = min(W, days_all); since = (today - dt.timedelta(days=W)).strftime('%Y%m%d')
-                P = [v[3:] for v in rows if v[0] >= since and (v[1] or not only737)]
-                P = [q for q in P if sum(x is not None for x in q) >= NB * 0.4]
-                if len(P) >= 8:
-                    G = two_groups(P); lanes = None
-                    if G:
-                        g1, g2 = G; c1 = consensus(g1, max(3, len(g1) // 3)); c2 = consensus(g2, max(3, len(g2) // 3))
-                        if len(g2) / len(P) >= 0.35 and dev(c1, c2) > 15:
-                            lanes = [round(len(g1) / len(P), 2), round(len(g2) / len(P), 2)]; P = g1
-                    c, cov, sp, n, gp = build(P)
-                    res = (c, cov, sp, n, W, only737, lanes, gp)
-                    if n >= NEED and cov >= COV and gp * L * (HI - LO) / NB <= 80: break
-                if W >= days_all: break
-            if res and res[3] >= NEED and res[1] >= COV and res[7] * L * (HI - LO) / NB <= 80: break
+        rows = list(F.values()); res = None; relax = False
+        for mo in MINOBS:
+          relax = mo < MINOBS[0]
+          for only737 in (True, False):
+              if relax and not only737 and res: break   # 완화 단계는 737 결과가 있으면 다른 기종(다른 항로 가능)을 섞지 않음
+              for W in [14, 28, 42, 56, 84, 120, 183]:
+                  W = min(W, days_all); since = (today - dt.timedelta(days=W)).strftime('%Y%m%d')
+                  P = [v[3:] for v in rows if v[0] >= since and (v[1] or not only737)]
+                  P = [q for q in P if sum(x is not None for x in q) >= NB * mo]
+                  if len(P) >= 8:
+                      G = two_groups(P); lanes = None
+                      if G:
+                          g1, g2 = G; c1 = consensus(g1, max(3, len(g1) // 3)); c2 = consensus(g2, max(3, len(g2) // 3))
+                          if len(g2) / len(P) >= 0.35 and dev(c1, c2) > 15:
+                              lanes = [round(len(g1) / len(P), 2), round(len(g2) / len(P), 2)]; P = g1
+                      c, cov, sp, n, gp = build(P, relax)
+                      res = (c, cov, sp, n, W, only737, lanes, gp)
+                      if n >= NEED and cov >= COV and gp * L * (HI - LO) / NB <= 80: break
+                  if W >= days_all: break
+              if res and res[3] >= NEED and res[1] >= COV and res[7] * L * (HI - LO) / NB <= 80: break
+          if res: break
         if not res:
             out[key] = {'n': len(rows), 'qual': 'few'}; continue
         c, cov, sp, n, W, only737, lanes, gp = res
@@ -190,10 +198,14 @@ def main(dirs, today=None):
         # (양끝 빈 칸은 앱이 공항까지 곧게 이음 — 제주 부근 저고도처럼 수신이 안 되는 곳)
         gnm = round(gp * L * (HI - LO) / NB)   # 중간 빈 구간 길이(NM) — 그 사이는 곧게 이음
         if gp >= 100: out[key] = {'n': n, 'days': W, 'qual': 'unsure', 'cov': round(cov, 2), 'sp': round(sp, 1)}; continue   # 공백 구간을 다른 경로로 지나는 편이 있음 → 기존 경로 유지
-        qual = ('ok' if n >= 8 and cov >= 0.4 and gnm <= 80 and sp <= 12 else
-                'part' if n >= 12 and cov >= 0.4 and sp <= 8 else          # 바다 위 등 수신 공백이 길어 그 구간은 관측점 사이 직선
-                'wide' if sp > 12 else 'gap')
+        if relax:   # 완화 기준으로 만든 경로: 관측이 적은 편까지 쓴 것이므로 'ok'로 올리지 않음
+            qual = 'part' if n >= 12 and cov >= 0.35 and sp <= 8 else 'wide' if sp > 12 else 'gap'
+        else:
+          qual = ('ok' if n >= 8 and cov >= 0.4 and gnm <= 80 and sp <= 12 else
+                  'part' if n >= 12 and cov >= 0.4 and sp <= 8 else          # 바다 위 등 수신 공백이 길어 그 구간은 관측점 사이 직선
+                  'wide' if sp > 12 else 'gap')
         o = {'n': n, 'days': W, 'b737': only737, 'cov': round(cov, 2), 'gapNM': gnm, 'sp': round(sp, 1), 'qual': qual, 'w': to_w(A, B, L, c)}
+        if relax: o['relax'] = 1
         if lanes: o['lanes'] = lanes
         out[key] = o
     json.dump(out, open('route.json', 'w'), ensure_ascii=False)

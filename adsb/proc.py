@@ -12,11 +12,17 @@ AP = {
  'BKK':(13.6900,100.7501),'DAD':(16.0439,108.1992),'HAN':(21.2212,105.8072),'SGN':(10.8188,106.6520),
  'CXR':(11.9982,109.2194),'PQC':(10.1698,103.9931),'CEB':(10.3075,123.9794),'MNL':(14.5086,121.0194),
  'CRK':(15.1859,120.5600),'BKI':(5.9372,116.0510),'GUM':(13.4834,144.7960),'SPN':(15.1190,145.7290),
- 'UBN':(47.6467,106.8197),'VTE':(17.9883,102.5633)}
+ 'UBN':(47.6467,106.8197),'VTE':(17.9883,102.5633),
+ # 2026-12-03 추가: 앱 전 노선(67개) 주간 수집 — 일본 지방, 중국, 대만 지방, 동남아 신규 취항지
+ 'CNX':(18.7668,98.9626),'DPS':(-8.7482,115.1672),'DYG':(29.1028,110.443),'FSZ':(34.796,138.1894),'HIJ':(34.4361,132.9194),'HRB':(45.6234,126.2503),'JMU':(46.8434,130.4651),'KHH':(22.5771,120.35),'KOJ':(31.8034,130.7194),'KWJ':(35.1264,126.8089),'KWL':(25.2181,110.0392),'OIT':(33.4794,131.7372),'PKX':(39.5098,116.4105),'SIN':(1.3644,103.9915),'SJW':(38.2807,114.6973),'TAG':(9.5664,123.7755),'TAO':(36.3661,120.0955),'UKB':(34.6328,135.2239),'WEH':(37.1871,122.229),'YNJ':(42.8828,129.4513)}
+# 노선 판별용 인접 공항(수집 대상 아님): 가까운 취항 공항으로 잘못 붙는 것을 막음(예: 베이징 서우두 편이 다싱으로, 타이베이 쑹산 편이 타오위안으로)
+DECOY = {'PEK':(40.0801,116.5846),'TSA':(25.0694,121.5525),'HND':(35.5494,139.7798),'ITM':(34.7855,135.4382),'SHA':(31.1979,121.3363)}
 PAIRS = ['GMP-CJU','PUS-CJU','CJJ-CJU','TAE-CJU','MWX-CJU','ICN-NRT','ICN-KIX','ICN-NGO','ICN-FUK','ICN-MYJ',
  'ICN-CTS','ICN-OKA','PUS-NRT','PUS-KIX','PUS-FUK','ICN-TPE','ICN-HKG','ICN-MFM','ICN-PVG','ICN-BKK','ICN-DAD',
  'ICN-HAN','ICN-SGN','ICN-CXR','ICN-PQC','ICN-VTE','ICN-MNL','ICN-CRK','ICN-CEB','ICN-BKI','PUS-BKK','PUS-DAD',
- 'ICN-GUM','ICN-SPN','PUS-GUM','ICN-UBN']
+ 'ICN-GUM','ICN-SPN','PUS-GUM','ICN-UBN',
+ # 2026-12-03 추가(앱 노선 전체)
+ 'CJU-DAD','CJU-PKX','GMP-KHH','GMP-KIX','GMP-PUS','ICN-CJU','ICN-CNX','ICN-DPS','ICN-FSZ','ICN-HIJ','ICN-HRB','ICN-JMU','ICN-KOJ','ICN-KWL','ICN-OIT','ICN-SIN','ICN-TAG','ICN-TAO','ICN-UKB','ICN-WEH','ICN-YNJ','KWJ-CJU','PUS-DYG','PUS-KHH','PUS-KWL','PUS-PVG','PUS-SIN','PUS-TAG','PUS-TPE','TAE-KWL','TAE-SJW']
 PSET = set(PAIRS)
 
 def nm(a, b):
@@ -25,8 +31,8 @@ def nm(a, b):
     return 2*3440.065*math.asin(min(1, math.sqrt(h)))
 
 def nearest_ap(p, lim):
-    best = min(AP, key=lambda k: nm(p, AP[k]))
-    return best if nm(p, AP[best]) <= lim else None
+    best = min(list(AP) + list(DECOY), key=lambda k: nm(p, AP.get(k) or DECOY[k]))
+    return best if nm(p, AP.get(best) or DECOY[best]) <= lim else None
 
 def load(fp):
     raw = open(fp, 'rb').read()

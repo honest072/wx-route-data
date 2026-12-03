@@ -1,0 +1,81 @@
+name: adsb-route-backfill
+# 대표 경로용 편별 값(rprof.json)을 지난 기간 항적으로 채움 → route.json·app.json(RTE) 다시 만듦
+# 용도: 수집 노선을 늘렸을 때(2026-12-03 앱 전 노선 67개로 확대) 새 노선의 시즌 누적분을 한 번에 채움
+# 사용: 이 파일을 main에 올리면 이번 동계 시즌(10.25~그저께) 자동 실행. 이후에는 Actions 화면에서 start/end를 넣어 수동 실행
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/adsb-route-backfill.yml']
+  workflow_dispatch:
+    inputs:
+      start:
+        description: '시작일(YYYY-MM-DD, UTC)'
+        required: true
+      end:
+        description: '끝일(YYYY-MM-DD, UTC)'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: adsb
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: 기존 adsb 브랜치(누적분 포함)
+        run: git clone --depth 1 -b adsb https://github.com/${GITHUB_REPOSITORY}.git adsb/prev
+      - name: 하루씩 받기 → 노선별 편 값 추출 → 지우기
+        working-directory: adsb
+        run: |
+          d=${{ inputs.start || '2026-10-25' }}; end=${{ inputs.end }}; [ -z "$end" ] && end=$(date -u -d '-2 day' +%F); echo '{}' > racc.json
+          DAYS=(); while [ "$(date -d "$d" +%s)" -le "$(date -d "$end" +%s)" ]; do DAYS+=("$d"); d=$(date -d "$d +1 day" +%F); done
+          for ((i=0;i<${#DAYS[@]};i+=3)); do
+            B=("${DAYS[@]:i:3}")
+            printf '%s\n' "${B[@]}" | xargs -P 3 -I{} sh -c 'bash grab.sh $(date -d {} +%Y.%m.%d) || true'
+            for x in "${B[@]}"; do
+              D="d$(date -d "$x" +%m%d)"
+              python3 -I -c "
+          import sys, json; sys.path.insert(0, '.'); import route
+          a = json.load(open('racc.json'))
+          for k, F in route.collect(['$D']).items(): a.setdefault(k, {}).update(F)
+          json.dump(a, open('racc.json', 'w'), separators=(',', ':'))" || true
+              rm -rf "$D"
+            done
+            echo "${B[-1]} 까지 $(python3 -I -c "import json;a=json.load(open('racc.json'));print(len(a),'방향',sum(len(v) for v in a.values()),'편')")"
+          done
+      - name: 누적분 합치기 → route.json·app.json(RTE)
+        working-directory: adsb
+        run: |
+          python3 -I -c "
+          import json
+          try: p = json.load(open('prev/rprof.json'))
+          except Exception: p = {'v': 1, 'f': {}}
+          a = json.load(open('racc.json'))
+          for k, F in a.items(): p['f'].setdefault(k, {}).update(F)
+          json.dump(p, open('prev/rprof.json', 'w'), separators=(',', ':'))"
+          python3 -I route.py
+          python3 -I -c "
+          import json
+          app = json.load(open('prev/app.json', encoding='utf-8')); r = json.load(open('route.json', encoding='utf-8'))
+          app['RTE'] = r; app.setdefault('n', {})['paths'] = sum(1 for v in r.values() if v.get('qual') == 'ok')
+          json.dump(app, open('app.json', 'w'), ensure_ascii=False)
+          import collections; print(len(r), '방향', dict(collections.Counter(v.get('qual') for v in r.values())))"
+      - name: 올리기(adsb 브랜치에 경로 자료만 갱신)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp adsb/route.json adsb/rprof.json adsb/app.json adsb/prev/
+          cd adsb/prev
+          git config user.name "wx-bot"; git config user.email "wx-bot@users.noreply.github.com"
+          git add route.json rprof.json app.json
+          git commit -q -m "route backfill ${{ inputs.start || '2026-10-25' }}~${{ inputs.end || 'recent' }}" || { echo "변경 없음"; exit 0; }
+          git push https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git HEAD:adsb

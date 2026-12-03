@@ -35,12 +35,23 @@
 "ws": false,
 "ts": false,
 "first": 1796279700,
-"last": 1796301300,
+"last": 1796312100,
 "n": 0,
 "sig": [
 "WBFC 5 TS",
-"WBFC 7 TS"
+"WBFC 7 TS",
+"WBFC 8 TS"
 ]
+},
+{
+"icao": "VVPQ",
+"day": "20261203",
+"gmax": 25,
+"ws": false,
+"ts": true,
+"first": 1796306400,
+"last": 1796308200,
+"n": 2
 },
 {
 "icao": "VVCR",
@@ -62,10 +73,11 @@
 "ws": false,
 "ts": true,
 "first": 1796277600,
-"last": 1796295600,
-"n": 7,
+"last": 1796299200,
+"n": 8,
 "sig": [
-"RPHI B02 TS"
+"RPHI B02 TS",
+"RPHI B03 TS"
 ]
 },
 {

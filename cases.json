@@ -6,12 +6,13 @@
 "ws": false,
 "ts": false,
 "first": 1796355000,
-"last": 1796398200,
+"last": 1796412600,
 "n": 0,
 "sig": [
 "ZSHA 2 TURB",
 "ZSHA 4 TURB",
-"ZSHA 6 TURB"
+"ZSHA 6 TURB",
+"ZSHA 9 TURB"
 ]
 },
 {
@@ -21,14 +22,16 @@
 "ws": false,
 "ts": false,
 "first": 1796357700,
-"last": 1796400000,
+"last": 1796410800,
 "n": 0,
 "sig": [
+"WBFC 10 TS",
 "WBFC 3 TS",
 "WBFC 4 TS",
 "WBFC 6 TS",
 "WBFC 7 TS",
-"WBFC 8 TS"
+"WBFC 8 TS",
+"WBFC 9 TS"
 ]
 },
 {

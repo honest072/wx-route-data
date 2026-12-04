@@ -1,19 +1,33 @@
 [
 {
+"icao": "RPVM",
+"day": "20261204",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796344620,
+"last": 1796359020,
+"n": 0,
+"sig": [
+"RPHI B02 TS"
+]
+},
+{
 "icao": "ZSPD",
 "day": "20261203",
 "gmax": 0,
 "ws": false,
 "ts": false,
 "first": 1796268600,
-"last": 1796340600,
+"last": 1796355000,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
 "ZSHA 2 TURB",
 "ZSHA 3 TURB",
 "ZSHA 5 TURB",
-"ZSHA 6 TURB"
+"ZSHA 6 TURB",
+"ZSHA 7 TURB"
 ]
 },
 {

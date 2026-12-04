@@ -23,11 +23,12 @@
 "ws": false,
 "ts": false,
 "first": 1796357700,
-"last": 1796421900,
+"last": 1796432700,
 "n": 0,
 "sig": [
 "WBFC 10 TS",
 "WBFC 11 TS",
+"WBFC 12 TS",
 "WBFC 3 TS",
 "WBFC 4 TS",
 "WBFC 6 TS",
@@ -47,6 +48,45 @@
 "n": 0,
 "sig": [
 "RPHI B02 TS"
+]
+},
+{
+"icao": "RKSS",
+"day": "20261204",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796421960,
+"last": 1796432400,
+"n": 0,
+"sig": [
+"RKRR H01 TS"
+]
+},
+{
+"icao": "RKSI",
+"day": "20261204",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796421960,
+"last": 1796432400,
+"n": 0,
+"sig": [
+"RKRR H01 TS"
+]
+},
+{
+"icao": "RKJB",
+"day": "20261204",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796421960,
+"last": 1796432400,
+"n": 0,
+"sig": [
+"RKRR H01 TS"
 ]
 },
 {

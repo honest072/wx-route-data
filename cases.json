@@ -21,12 +21,14 @@
 "ws": false,
 "ts": false,
 "first": 1796357700,
-"last": 1796390100,
+"last": 1796400000,
 "n": 0,
 "sig": [
 "WBFC 3 TS",
 "WBFC 4 TS",
-"WBFC 6 TS"
+"WBFC 6 TS",
+"WBFC 7 TS",
+"WBFC 8 TS"
 ]
 },
 {

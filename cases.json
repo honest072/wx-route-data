@@ -13,6 +13,19 @@
 ]
 },
 {
+"icao": "WBKK",
+"day": "20261204",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796357700,
+"last": 1796368500,
+"n": 0,
+"sig": [
+"WBFC 3 TS"
+]
+},
+{
 "icao": "RPVM",
 "day": "20261204",
 "gmax": 0,

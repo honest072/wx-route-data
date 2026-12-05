@@ -6,9 +6,10 @@
 "ws": false,
 "ts": false,
 "first": 1796441400,
-"last": 1796499000,
+"last": 1796513400,
 "n": 0,
 "sig": [
+"ZSHA 11 TS",
 "ZSHA 2 TURB",
 "ZSHA 5 TURB",
 "ZSHA 7 TURB",
@@ -51,7 +52,7 @@
 "ts": true,
 "first": 1796439600,
 "last": 1796490660,
-"n": 34
+"n": 35
 },
 {
 "icao": "RKTU",
@@ -204,8 +205,8 @@
 "ws": false,
 "ts": true,
 "first": 1796466600,
-"last": 1796497200,
-"n": 22,
+"last": 1796500800,
+"n": 28,
 "sig": [
 "RJJJ C03 TS",
 "RJJJ C04 TS"

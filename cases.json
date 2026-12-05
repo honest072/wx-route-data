@@ -51,7 +51,7 @@
 "ts": true,
 "first": 1796439600,
 "last": 1796490660,
-"n": 32
+"n": 34
 },
 {
 "icao": "RKTU",
@@ -78,7 +78,7 @@
 "ws": false,
 "ts": true,
 "first": 1796432400,
-"last": 1796486400,
+"last": 1796502240,
 "n": 15,
 "sig": [
 "RKRR J01 TURB",
@@ -131,12 +131,13 @@
 "ws": false,
 "ts": true,
 "first": 1796432400,
-"last": 1796486400,
+"last": 1796502060,
 "n": 27,
 "sig": [
 "RJJJ C01 TS",
 "RJJJ C02 TS",
 "RJJJ C03 TS",
+"RJJJ C04 TS",
 "RKRR J01 TURB",
 "RKRR J02 TURB",
 "RKRR K02 TS",
@@ -192,7 +193,8 @@
 "last": 1796502060,
 "n": 0,
 "sig": [
-"RJJJ C03 TS"
+"RJJJ C03 TS",
+"RJJJ C04 TS"
 ]
 },
 {
@@ -202,10 +204,24 @@
 "ws": false,
 "ts": true,
 "first": 1796466600,
-"last": 1796491800,
-"n": 16,
+"last": 1796497200,
+"n": 22,
 "sig": [
-"RJJJ C03 TS"
+"RJJJ C03 TS",
+"RJJJ C04 TS"
+]
+},
+{
+"icao": "RJBB",
+"day": "20261205",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796497620,
+"last": 1796512020,
+"n": 0,
+"sig": [
+"RJJJ C04 TS"
 ]
 },
 {

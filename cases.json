@@ -79,11 +79,12 @@
 "ws": false,
 "ts": true,
 "first": 1796432400,
-"last": 1796502240,
+"last": 1796518800,
 "n": 15,
 "sig": [
 "RKRR J01 TURB",
 "RKRR J02 TURB",
+"RKRR J06 TS",
 "RKRR K01 TS",
 "RKRR K02 TS",
 "RKRR K03 TS",
@@ -141,6 +142,7 @@
 "RJJJ C04 TS",
 "RKRR J01 TURB",
 "RKRR J02 TURB",
+"RKRR J06 TS",
 "RKRR K02 TS",
 "RKRR K03 TS",
 "RKRR K04 TS",
@@ -154,11 +156,12 @@
 "ws": true,
 "ts": false,
 "first": 1796432400,
-"last": 1796502240,
+"last": 1796518800,
 "n": 33,
 "sig": [
 "RKRR J01 TURB",
 "RKRR J02 TURB",
+"RKRR J06 TS",
 "RKRR K02 TS",
 "RKRR K03 TS",
 "RKRR K04 TS",
@@ -172,12 +175,13 @@
 "ws": false,
 "ts": true,
 "first": 1796432400,
-"last": 1796502240,
+"last": 1796518800,
 "n": 27,
 "sig": [
 "RKRR H01 TS",
 "RKRR J01 TURB",
 "RKRR J02 TURB",
+"RKRR J06 TS",
 "RKRR K02 TS",
 "RKRR K03 TS",
 "RKRR K04 TS",
@@ -205,8 +209,8 @@
 "ws": false,
 "ts": true,
 "first": 1796466600,
-"last": 1796502600,
-"n": 33,
+"last": 1796506200,
+"n": 38,
 "sig": [
 "RJJJ C03 TS",
 "RJJJ C04 TS"
@@ -215,12 +219,12 @@
 {
 "icao": "RJBB",
 "day": "20261205",
-"gmax": 0,
+"gmax": 20,
 "ws": false,
-"ts": false,
+"ts": true,
 "first": 1796497620,
 "last": 1796512020,
-"n": 0,
+"n": 1,
 "sig": [
 "RJJJ C04 TS"
 ]

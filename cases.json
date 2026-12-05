@@ -20,12 +20,23 @@
 "ws": false,
 "ts": true,
 "first": 1796432700,
-"last": 1796460900,
-"n": 3,
+"last": 1796461200,
+"n": 10,
 "sig": [
 "WBFC 1 TS",
-"WBFC 3 TS"
+"WBFC 3 TS",
+"WBFC 4 TS"
 ]
+},
+{
+"icao": "VVTS",
+"day": "20261205",
+"gmax": 12,
+"ws": false,
+"ts": true,
+"first": 1796455800,
+"last": 1796457600,
+"n": 2
 },
 {
 "icao": "RPVM",
@@ -34,23 +45,24 @@
 "ws": false,
 "ts": true,
 "first": 1796439600,
-"last": 1796454000,
-"n": 7
+"last": 1796461200,
+"n": 10
 },
 {
 "icao": "RKTU",
 "day": "20261205",
-"gmax": 0,
+"gmax": 3,
 "ws": false,
-"ts": false,
+"ts": true,
 "first": 1796432400,
 "last": 1796461200,
-"n": 0,
+"n": 2,
 "sig": [
 "RKRR J01 TURB",
 "RKRR J02 TURB",
 "RKRR K01 TS",
-"RKRR K02 TS"
+"RKRR K02 TS",
+"RKRR K03 TS"
 ]
 },
 {
@@ -60,13 +72,14 @@
 "ws": false,
 "ts": false,
 "first": 1796432400,
-"last": 1796461200,
+"last": 1796475600,
 "n": 0,
 "sig": [
 "RKRR J01 TURB",
 "RKRR J02 TURB",
 "RKRR K01 TS",
-"RKRR K02 TS"
+"RKRR K02 TS",
+"RKRR K03 TS"
 ]
 },
 {
@@ -76,13 +89,14 @@
 "ws": false,
 "ts": true,
 "first": 1796432400,
-"last": 1796455740,
-"n": 7,
+"last": 1796457000,
+"n": 13,
 "sig": [
 "RKRR H01 TS",
 "RKRR J01 TURB",
 "RKRR K01 TS",
-"RKRR K02 TS"
+"RKRR K02 TS",
+"RKRR K03 TS"
 ]
 },
 {
@@ -92,13 +106,14 @@
 "ws": false,
 "ts": true,
 "first": 1796432400,
-"last": 1796446800,
+"last": 1796475600,
 "n": 5,
 "sig": [
 "RKRR H01 TS",
 "RKRR J01 TURB",
 "RKRR K01 TS",
-"RKRR K02 TS"
+"RKRR K02 TS",
+"RKRR K03 TS"
 ]
 },
 {
@@ -108,27 +123,29 @@
 "ws": false,
 "ts": false,
 "first": 1796432400,
-"last": 1796461200,
+"last": 1796475600,
 "n": 0,
 "sig": [
 "RKRR J01 TURB",
 "RKRR J02 TURB",
-"RKRR K02 TS"
+"RKRR K02 TS",
+"RKRR K03 TS"
 ]
 },
 {
 "icao": "RKPC",
 "day": "20261205",
-"gmax": 44,
+"gmax": 49,
 "ws": true,
 "ts": false,
 "first": 1796432400,
-"last": 1796454000,
-"n": 11,
+"last": 1796461200,
+"n": 14,
 "sig": [
 "RKRR J01 TURB",
 "RKRR J02 TURB",
-"RKRR K02 TS"
+"RKRR K02 TS",
+"RKRR K03 TS"
 ]
 },
 {
@@ -139,12 +156,13 @@
 "ts": true,
 "first": 1796432400,
 "last": 1796461200,
-"n": 8,
+"n": 9,
 "sig": [
 "RKRR H01 TS",
 "RKRR J01 TURB",
 "RKRR J02 TURB",
-"RKRR K02 TS"
+"RKRR K02 TS",
+"RKRR K03 TS"
 ]
 },
 {

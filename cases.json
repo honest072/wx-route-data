@@ -1,5 +1,18 @@
 [
 {
+"icao": "ZSPD",
+"day": "20261205",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796441400,
+"last": 1796455800,
+"n": 0,
+"sig": [
+"ZSHA 2 TURB"
+]
+},
+{
 "icao": "WBKK",
 "day": "20261205",
 "gmax": 0,
@@ -19,8 +32,8 @@
 "ws": false,
 "ts": true,
 "first": 1796439600,
-"last": 1796439600,
-"n": 1
+"last": 1796443200,
+"n": 3
 },
 {
 "icao": "RKTU",
@@ -32,7 +45,8 @@
 "last": 1796446800,
 "n": 0,
 "sig": [
-"RKRR J01 TURB"
+"RKRR J01 TURB",
+"RKRR K01 TS"
 ]
 },
 {
@@ -45,7 +59,8 @@
 "last": 1796446800,
 "n": 0,
 "sig": [
-"RKRR J01 TURB"
+"RKRR J01 TURB",
+"RKRR K01 TS"
 ]
 },
 {
@@ -59,21 +74,23 @@
 "n": 0,
 "sig": [
 "RKRR H01 TS",
-"RKRR J01 TURB"
+"RKRR J01 TURB",
+"RKRR K01 TS"
 ]
 },
 {
 "icao": "RKSI",
 "day": "20261205",
-"gmax": 0,
+"gmax": 8,
 "ws": false,
-"ts": false,
+"ts": true,
 "first": 1796432400,
 "last": 1796446800,
-"n": 0,
+"n": 1,
 "sig": [
 "RKRR H01 TS",
-"RKRR J01 TURB"
+"RKRR J01 TURB",
+"RKRR K01 TS"
 ]
 },
 {
@@ -92,12 +109,12 @@
 {
 "icao": "RKPC",
 "day": "20261205",
-"gmax": 4,
+"gmax": 29,
 "ws": true,
 "ts": false,
 "first": 1796432400,
 "last": 1796446800,
-"n": 1,
+"n": 4,
 "sig": [
 "RKRR J01 TURB"
 ]
@@ -110,7 +127,7 @@
 "ts": true,
 "first": 1796432400,
 "last": 1796436720,
-"n": 6,
+"n": 8,
 "sig": [
 "RKRR H01 TS",
 "RKRR J01 TURB"

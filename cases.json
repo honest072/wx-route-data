@@ -140,6 +140,7 @@
 "RJJJ C02 TS",
 "RJJJ C03 TS",
 "RJJJ C04 TS",
+"RJJJ C05 TS",
 "RKRR J01 TURB",
 "RKRR J02 TURB",
 "RKRR J06 TS",
@@ -199,7 +200,21 @@
 "n": 0,
 "sig": [
 "RJJJ C03 TS",
-"RJJJ C04 TS"
+"RJJJ C04 TS",
+"RJJJ C05 TS"
+]
+},
+{
+"icao": "RJGG",
+"day": "20261205",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796511120,
+"last": 1796525520,
+"n": 0,
+"sig": [
+"RJJJ C05 TS"
 ]
 },
 {
@@ -209,11 +224,12 @@
 "ws": false,
 "ts": true,
 "first": 1796466600,
-"last": 1796506200,
-"n": 38,
+"last": 1796509800,
+"n": 44,
 "sig": [
 "RJJJ C03 TS",
-"RJJJ C04 TS"
+"RJJJ C04 TS",
+"RJJJ C05 TS"
 ]
 },
 {
@@ -224,9 +240,10 @@
 "ts": true,
 "first": 1796497620,
 "last": 1796512020,
-"n": 1,
+"n": 4,
 "sig": [
-"RJJJ C04 TS"
+"RJJJ C04 TS",
+"RJJJ C05 TS"
 ]
 },
 {

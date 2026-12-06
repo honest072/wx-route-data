@@ -1,5 +1,18 @@
 [
 {
+"icao": "ZSPD",
+"day": "20261206",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796527800,
+"last": 1796542200,
+"n": 0,
+"sig": [
+"ZSHA 2 TS"
+]
+},
+{
 "icao": "RPVM",
 "day": "20261206",
 "gmax": 10,
@@ -69,8 +82,8 @@
 "ws": false,
 "ts": true,
 "first": 1796515200,
-"last": 1796526000,
-"n": 5,
+"last": 1796529600,
+"n": 8,
 "sig": [
 "RJJJ C01 TS"
 ]
@@ -95,8 +108,8 @@
 "ws": false,
 "ts": true,
 "first": 1796515200,
-"last": 1796526000,
-"n": 9,
+"last": 1796529600,
+"n": 15,
 "sig": [
 "RJJJ C01 TS"
 ]
@@ -109,7 +122,7 @@
 "ts": true,
 "first": 1796515200,
 "last": 1796524200,
-"n": 8,
+"n": 11,
 "sig": [
 "RJJJ C01 TS"
 ]
@@ -117,12 +130,12 @@
 {
 "icao": "PGSN",
 "day": "20261206",
-"gmax": 24,
+"gmax": 34,
 "ws": false,
 "ts": true,
 "first": 1796518440,
-"last": 1796518440,
-"n": 2
+"last": 1796529240,
+"n": 4
 },
 {
 "icao": "ZSPD",

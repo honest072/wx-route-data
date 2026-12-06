@@ -89,7 +89,7 @@
 "ts": true,
 "first": 1796515200,
 "last": 1796529600,
-"n": 10,
+"n": 11,
 "sig": [
 "RJJJ C01 TS",
 "RJJJ C02 TS"
@@ -111,12 +111,12 @@
 {
 "icao": "RJFF",
 "day": "20261206",
-"gmax": 8,
+"gmax": 9,
 "ws": false,
 "ts": true,
 "first": 1796515200,
-"last": 1796533200,
-"n": 21,
+"last": 1796536800,
+"n": 27,
 "sig": [
 "RJJJ C01 TS",
 "RJJJ C02 TS"
@@ -129,7 +129,7 @@
 "ws": false,
 "ts": true,
 "first": 1796515200,
-"last": 1796524200,
+"last": 1796547360,
 "n": 12,
 "sig": [
 "RJJJ C01 TS",
@@ -144,7 +144,7 @@
 "ts": true,
 "first": 1796518440,
 "last": 1796529240,
-"n": 6
+"n": 8
 },
 {
 "icao": "ZSPD",

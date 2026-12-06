@@ -7,10 +7,11 @@
 "ts": true,
 "first": 1796527800,
 "last": 1796556600,
-"n": 1,
+"n": 3,
 "sig": [
 "ZSHA 2 TS",
-"ZSHA 5 TS"
+"ZSHA 5 TS",
+"ZSHA 8 TS"
 ]
 },
 {
@@ -35,7 +36,7 @@
 "ts": true,
 "first": 1796540400,
 "last": 1796549400,
-"n": 7
+"n": 8
 },
 {
 "icao": "VTBS",
@@ -45,7 +46,7 @@
 "ts": true,
 "first": 1796551200,
 "last": 1796553000,
-"n": 3
+"n": 5
 },
 {
 "icao": "RPVM",
@@ -113,7 +114,7 @@
 "ts": false,
 "first": 1796518800,
 "last": 1796551200,
-"n": 5,
+"n": 6,
 "sig": [
 "RKRR J01 TS",
 "RKRR J02 TS"
@@ -143,7 +144,7 @@
 "ts": true,
 "first": 1796515200,
 "last": 1796551200,
-"n": 20,
+"n": 21,
 "sig": [
 "RJJJ C01 TS",
 "RJJJ C02 TS",
@@ -173,7 +174,7 @@
 "ws": false,
 "ts": true,
 "first": 1796515200,
-"last": 1796545800,
+"last": 1796568660,
 "n": 41,
 "sig": [
 "RJJJ C01 TS",
@@ -190,7 +191,7 @@
 "ts": true,
 "first": 1796515200,
 "last": 1796553000,
-"n": 22,
+"n": 25,
 "sig": [
 "RJJJ C01 TS",
 "RJJJ C02 TS",

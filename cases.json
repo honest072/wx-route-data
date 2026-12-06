@@ -6,11 +6,12 @@
 "ws": false,
 "ts": true,
 "first": 1796527800,
-"last": 1796599800,
+"last": 1796614200,
 "n": 10,
 "sig": [
 "ZSHA 11 TS",
 "ZSHA 14 TS",
+"ZSHA 17 TS",
 "ZSHA 2 TS",
 "ZSHA 5 TS",
 "ZSHA 8 TS"
@@ -142,12 +143,12 @@
 {
 "icao": "RKPC",
 "day": "20261206",
-"gmax": 8,
+"gmax": 15,
 "ws": true,
 "ts": false,
 "first": 1796518800,
 "last": 1796605200,
-"n": 7,
+"n": 8,
 "sig": [
 "RKRR J01 TS",
 "RKRR J02 TS",

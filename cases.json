@@ -163,13 +163,14 @@
 "ws": false,
 "ts": false,
 "first": 1796522700,
-"last": 1796579760,
+"last": 1796592960,
 "n": 0,
 "sig": [
 "RJJJ C01 TS",
 "RJJJ C03 TS",
 "RJJJ C04 TS",
-"RJJJ C05 TS"
+"RJJJ C05 TS",
+"RJJJ C06 TS"
 ]
 },
 {
@@ -179,14 +180,15 @@
 "ws": false,
 "ts": true,
 "first": 1796515200,
-"last": 1796579760,
+"last": 1796592960,
 "n": 43,
 "sig": [
 "RJJJ C01 TS",
 "RJJJ C02 TS",
 "RJJJ C03 TS",
 "RJJJ C04 TS",
-"RJJJ C05 TS"
+"RJJJ C05 TS",
+"RJJJ C06 TS"
 ]
 },
 {

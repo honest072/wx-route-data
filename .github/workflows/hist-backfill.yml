@@ -1,0 +1,81 @@
+name: hist-backfill
+# GH Rev.12: 발표분 보관(hist 가지) 처음 채우기 — 지난 N일 발표분을 ECMWF 공개 보관분으로 새로 만듦(이미 있는 발표분은 건너뜀)
+# 과거분의 '앱에 올라간 시각'은 발표 후 8시간으로 추정해 표시(est=1). 이후는 ecmwf-route-data의 archive 작업이 실제 시각으로 쌓음
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: '채울 기간(일, 최대 8)'
+        default: '7'
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      runs: ${{ steps.p.outputs.runs }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: pipeline
+      - id: p
+        run: |
+          mkdir -p histtree
+          if git fetch -q origin hist --depth=1; then git show FETCH_HEAD:index.json > histtree/index.json || true; fi
+          echo "runs=$(python -I pipeline/hist.py plan --hist histtree --days ${{ inputs.days || '7' }})" >> "$GITHUB_OUTPUT"
+  build:
+    needs: plan
+    if: needs.plan.outputs.runs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        run: ${{ fromJSON(needs.plan.outputs.runs) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - name: 발표분 만들기 ${{ matrix.run }}
+        run: python -I pipeline/hist.py build --run ${{ matrix.run }} --out part
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.run }}
+          path: part
+          retention-days: 1
+  merge:
+    needs: build
+    if: always() && needs.build.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: wx-hist
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: pipeline
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+          pattern: part-*
+      - name: 기존 보관본 받기
+        run: |
+          mkdir -p histtree && cd histtree && git init -q -b hist && git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
+          if git fetch -q origin hist --depth=1; then git read-tree FETCH_HEAD && git checkout-index -a -f; else echo '보관본 없음(첫 실행)'; fi
+      - name: 합치기
+        run: python -I pipeline/hist.py merge --parts parts --hist histtree
+      - name: 올리기(hist 가지)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd histtree
+          git config user.name "wx-bot"; git config user.email "wx-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "hist backfill $(python -c "import json;r=json.load(open('index.json'))['runs'];print(len(r))")"
+          git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:hist

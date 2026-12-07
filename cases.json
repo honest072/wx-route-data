@@ -6,23 +6,50 @@
 "ws": false,
 "ts": false,
 "first": 1796614200,
-"last": 1796628600,
+"last": 1796643000,
 "n": 0,
 "sig": [
-"ZSHA 2 TURB"
+"ZSHA 2 TURB",
+"ZSHA 4 TURB"
 ]
 },
 {
 "icao": "WBKK",
 "day": "20261207",
+"gmax": 9,
+"ws": false,
+"ts": true,
+"first": 1796623800,
+"last": 1796634600,
+"n": 4,
+"sig": [
+"WBFC 1 TS"
+]
+},
+{
+"icao": "VMMC",
+"day": "20261207",
 "gmax": 0,
 "ws": false,
 "ts": false,
-"first": 1796623800,
-"last": 1796634600,
+"first": 1796632200,
+"last": 1796646600,
 "n": 0,
 "sig": [
-"WBFC 1 TS"
+"ZGZU 1 TS"
+]
+},
+{
+"icao": "VHHH",
+"day": "20261207",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796632200,
+"last": 1796646600,
+"n": 0,
+"sig": [
+"ZGZU 1 TS"
 ]
 },
 {
@@ -92,14 +119,15 @@
 {
 "icao": "RKPK",
 "day": "20261207",
-"gmax": 0,
+"gmax": 2,
 "ws": false,
-"ts": false,
+"ts": true,
 "first": 1796605200,
 "last": 1796631180,
-"n": 0,
+"n": 1,
 "sig": [
 "RJJJ G01 TURB",
+"RJJJ G02 TURB",
 "RJJJ H01 TS",
 "RKRR N01 TS",
 "RKRR N02 TS",
@@ -112,12 +140,12 @@
 {
 "icao": "RKPC",
 "day": "20261207",
-"gmax": 30,
+"gmax": 38,
 "ws": true,
 "ts": true,
 "first": 1796602440,
-"last": 1796623200,
-"n": 15,
+"last": 1796633040,
+"n": 18,
 "sig": [
 "RKRR N01 TS",
 "RKRR N04 TS",
@@ -142,27 +170,38 @@
 ]
 },
 {
+"icao": "RJOM",
+"day": "20261207",
+"gmax": 3,
+"ws": false,
+"ts": true,
+"first": 1796630400,
+"last": 1796630400,
+"n": 1
+},
+{
 "icao": "RJGG",
 "day": "20261207",
 "gmax": 0,
 "ws": false,
 "ts": false,
 "first": 1796616780,
-"last": 1796631180,
+"last": 1796639820,
 "n": 0,
 "sig": [
-"RJJJ G01 TURB"
+"RJJJ G01 TURB",
+"RJJJ G02 TURB"
 ]
 },
 {
 "icao": "RJFF",
 "day": "20261207",
-"gmax": 7,
+"gmax": 8,
 "ws": false,
 "ts": true,
 "first": 1796617800,
-"last": 1796623200,
-"n": 5,
+"last": 1796625000,
+"n": 7,
 "sig": [
 "RJJJ H01 TS"
 ]
@@ -174,10 +213,11 @@
 "ws": false,
 "ts": false,
 "first": 1796616780,
-"last": 1796631180,
+"last": 1796639820,
 "n": 0,
 "sig": [
-"RJJJ G01 TURB"
+"RJJJ G01 TURB",
+"RJJJ G02 TURB"
 ]
 },
 {
@@ -187,10 +227,11 @@
 "ws": false,
 "ts": false,
 "first": 1796616780,
-"last": 1796631180,
+"last": 1796639820,
 "n": 0,
 "sig": [
-"RJJJ G01 TURB"
+"RJJJ G01 TURB",
+"RJJJ G02 TURB"
 ]
 },
 {

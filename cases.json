@@ -76,7 +76,7 @@
 "ws": false,
 "ts": false,
 "first": 1796605200,
-"last": 1796648400,
+"last": 1796691600,
 "n": 0,
 "sig": [
 "RKRR N02 TS",
@@ -84,7 +84,8 @@
 "RKRR N04 TS",
 "RKRR O01 TURB",
 "RKRR O02 TURB",
-"RKRR O03 TURB"
+"RKRR O03 TURB",
+"RKRR Q02 TURB"
 ]
 },
 {
@@ -94,7 +95,7 @@
 "ws": false,
 "ts": false,
 "first": 1796605200,
-"last": 1796662800,
+"last": 1796691600,
 "n": 0,
 "sig": [
 "RKRR N01 TS",
@@ -104,7 +105,8 @@
 "RKRR O01 TURB",
 "RKRR O02 TURB",
 "RKRR O03 TURB",
-"RKRR O04 TURB"
+"RKRR O04 TURB",
+"RKRR Q02 TURB"
 ]
 },
 {
@@ -169,13 +171,14 @@
 "ws": true,
 "ts": true,
 "first": 1796602440,
-"last": 1796644800,
+"last": 1796691600,
 "n": 30,
 "sig": [
 "RKRR N01 TS",
 "RKRR N04 TS",
 "RKRR O01 TURB",
-"RKRR O02 TURB"
+"RKRR O02 TURB",
+"RKRR Q02 TURB"
 ]
 },
 {
@@ -185,14 +188,15 @@
 "ws": false,
 "ts": false,
 "first": 1796605200,
-"last": 1796648400,
+"last": 1796691600,
 "n": 0,
 "sig": [
 "RKRR N01 TS",
 "RKRR N04 TS",
 "RKRR O01 TURB",
 "RKRR O02 TURB",
-"RKRR O03 TURB"
+"RKRR O03 TURB",
+"RKRR Q02 TURB"
 ]
 },
 {

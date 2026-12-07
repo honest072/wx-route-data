@@ -13,18 +13,33 @@
 ]
 },
 {
+"icao": "WBKK",
+"day": "20261207",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796623800,
+"last": 1796634600,
+"n": 0,
+"sig": [
+"WBFC 1 TS"
+]
+},
+{
 "icao": "RKTU",
 "day": "20261207",
 "gmax": 0,
 "ws": false,
 "ts": false,
 "first": 1796605200,
-"last": 1796619600,
+"last": 1796634000,
 "n": 0,
 "sig": [
 "RKRR N02 TS",
 "RKRR N03 TS",
-"RKRR O01 TURB"
+"RKRR N04 TS",
+"RKRR O01 TURB",
+"RKRR O02 TURB"
 ]
 },
 {
@@ -34,13 +49,15 @@
 "ws": false,
 "ts": false,
 "first": 1796605200,
-"last": 1796619600,
+"last": 1796634000,
 "n": 0,
 "sig": [
 "RKRR N01 TS",
 "RKRR N02 TS",
 "RKRR N03 TS",
-"RKRR O01 TURB"
+"RKRR N04 TS",
+"RKRR O01 TURB",
+"RKRR O02 TURB"
 ]
 },
 {
@@ -50,10 +67,11 @@
 "ws": false,
 "ts": false,
 "first": 1796605200,
-"last": 1796619600,
+"last": 1796634000,
 "n": 0,
 "sig": [
-"RKRR O01 TURB"
+"RKRR O01 TURB",
+"RKRR O02 TURB"
 ]
 },
 {
@@ -63,10 +81,12 @@
 "ws": false,
 "ts": false,
 "first": 1796605200,
-"last": 1796619600,
+"last": 1796634000,
 "n": 0,
 "sig": [
-"RKRR O01 TURB"
+"RKRR N04 TS",
+"RKRR O01 TURB",
+"RKRR O02 TURB"
 ]
 },
 {
@@ -76,14 +96,17 @@
 "ws": false,
 "ts": false,
 "first": 1796605200,
-"last": 1796619600,
+"last": 1796631180,
 "n": 0,
 "sig": [
 "RJJJ G01 TURB",
+"RJJJ H01 TS",
 "RKRR N01 TS",
 "RKRR N02 TS",
 "RKRR N03 TS",
-"RKRR O01 TURB"
+"RKRR N04 TS",
+"RKRR O01 TURB",
+"RKRR O02 TURB"
 ]
 },
 {
@@ -93,11 +116,13 @@
 "ws": true,
 "ts": true,
 "first": 1796602440,
-"last": 1796616000,
-"n": 12,
+"last": 1796623200,
+"n": 15,
 "sig": [
 "RKRR N01 TS",
-"RKRR O01 TURB"
+"RKRR N04 TS",
+"RKRR O01 TURB",
+"RKRR O02 TURB"
 ]
 },
 {
@@ -107,11 +132,13 @@
 "ws": false,
 "ts": false,
 "first": 1796605200,
-"last": 1796619600,
+"last": 1796634000,
 "n": 0,
 "sig": [
 "RKRR N01 TS",
-"RKRR O01 TURB"
+"RKRR N04 TS",
+"RKRR O01 TURB",
+"RKRR O02 TURB"
 ]
 },
 {
@@ -130,12 +157,15 @@
 {
 "icao": "RJFF",
 "day": "20261207",
-"gmax": 3,
+"gmax": 7,
 "ws": false,
 "ts": true,
 "first": 1796617800,
-"last": 1796617800,
-"n": 1
+"last": 1796623200,
+"n": 5,
+"sig": [
+"RJJJ H01 TS"
+]
 },
 {
 "icao": "RJBB",

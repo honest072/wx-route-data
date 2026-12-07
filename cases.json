@@ -6,9 +6,10 @@
 "ws": true,
 "ts": false,
 "first": 1796614200,
-"last": 1796671800,
+"last": 1796686200,
 "n": 2,
 "sig": [
+"ZSHA 10 TURB",
 "ZSHA 2 TURB",
 "ZSHA 4 TURB",
 "ZSHA 6 TURB",
@@ -259,12 +260,13 @@
 "ws": false,
 "ts": false,
 "first": 1796616780,
-"last": 1796651100,
+"last": 1796686140,
 "n": 0,
 "sig": [
 "RJJJ G01 TURB",
 "RJJJ G02 TURB",
-"RJJJ G03 TURB"
+"RJJJ G03 TURB",
+"RJJJ J01 TS"
 ]
 },
 {

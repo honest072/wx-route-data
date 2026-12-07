@@ -237,12 +237,12 @@
 {
 "icao": "RJBB",
 "day": "20261207",
-"gmax": 4,
+"gmax": 6,
 "ws": false,
 "ts": true,
 "first": 1796616780,
-"last": 1796639820,
-"n": 3,
+"last": 1796655600,
+"n": 6,
 "sig": [
 "RJJJ G01 TURB",
 "RJJJ G02 TURB",

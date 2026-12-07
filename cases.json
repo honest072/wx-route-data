@@ -6,12 +6,13 @@
 "ws": true,
 "ts": false,
 "first": 1796614200,
-"last": 1796657400,
+"last": 1796671800,
 "n": 2,
 "sig": [
 "ZSHA 2 TURB",
 "ZSHA 4 TURB",
-"ZSHA 6 TURB"
+"ZSHA 6 TURB",
+"ZSHA 8 TURB"
 ]
 },
 {
@@ -21,11 +22,12 @@
 "ws": false,
 "ts": true,
 "first": 1796623800,
-"last": 1796653200,
+"last": 1796670000,
 "n": 9,
 "sig": [
 "WBFC 1 TS",
-"WBFC 3 TS"
+"WBFC 3 TS",
+"WBFC 5 TS"
 ]
 },
 {
@@ -237,12 +239,12 @@
 {
 "icao": "RJBB",
 "day": "20261207",
-"gmax": 6,
+"gmax": 13,
 "ws": false,
 "ts": true,
 "first": 1796616780,
-"last": 1796655600,
-"n": 6,
+"last": 1796661000,
+"n": 11,
 "sig": [
 "RJJJ G01 TURB",
 "RJJJ G02 TURB",

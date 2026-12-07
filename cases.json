@@ -9,6 +9,7 @@
 "last": 1796619600,
 "n": 0,
 "sig": [
+"RKRR N02 TS",
 "RKRR O01 TURB"
 ]
 },
@@ -23,6 +24,7 @@
 "n": 0,
 "sig": [
 "RKRR N01 TS",
+"RKRR N02 TS",
 "RKRR O01 TURB"
 ]
 },
@@ -63,18 +65,19 @@
 "n": 0,
 "sig": [
 "RKRR N01 TS",
+"RKRR N02 TS",
 "RKRR O01 TURB"
 ]
 },
 {
 "icao": "RKPC",
 "day": "20261207",
-"gmax": 20,
+"gmax": 30,
 "ws": true,
 "ts": true,
 "first": 1796602440,
-"last": 1796605200,
-"n": 4,
+"last": 1796612400,
+"n": 9,
 "sig": [
 "RKRR N01 TS",
 "RKRR O01 TURB"

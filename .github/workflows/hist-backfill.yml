@@ -60,7 +60,17 @@ jobs:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: pipeline
-      - uses: actions/download-artifact@v4
+      - id: dl1
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          path: parts
+          pattern: part-*
+      - name: 다운로드 재시도(일시 네트워크 오류 대비)
+        if: steps.dl1.outcome == 'failure'
+        run: sleep 30
+      - if: steps.dl1.outcome == 'failure'
+        uses: actions/download-artifact@v4
         with:
           path: parts
           pattern: part-*

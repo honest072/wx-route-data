@@ -18,6 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      skip: ${{ steps.make.outputs.skip }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -47,3 +49,35 @@ jobs:
           git commit -qm "ECMWF $(python -c "import json;print(json.load(open('manifest.json'))['runIso'])")"
           git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
           echo "올림: https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data/manifest.json"
+
+  # GH Rev.12: 발표분 보관(앱 관리자 '지난 판정 재현'용). 오늘 자료(data)를 올린 뒤 별도 작업으로 실행 — 실패해도 오늘 자료에는 영향 없음
+  archive:
+    needs: build
+    if: needs.build.result == 'success' && needs.build.outputs.skip != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    concurrency:
+      group: wx-hist
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: pipeline
+      - name: 오늘 자료와 기존 보관본 받기
+        run: |
+          mkdir -p datatree histtree
+          git fetch -q origin data --depth=1 && git archive FETCH_HEAD | tar -x -C datatree
+          cd histtree && git init -q -b hist && git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
+          if git fetch -q origin hist --depth=1; then git read-tree FETCH_HEAD && git checkout-index -a -f; else echo '보관본 없음(첫 실행)'; fi
+      - name: 보관본에 추가(앞 36시간·8일 보관)
+        run: python -I pipeline/hist.py add --src datatree --hist histtree
+      - name: 보관본 올리기(hist 가지)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd histtree
+          git config user.name "wx-bot"; git config user.email "wx-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "hist $(python -c "import json;r=json.load(open('index.json'))['runs'];print(r[-1]['dir'],len(r))")"   # 부모 없는 커밋(이력 쌓이지 않음)
+          git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:hist

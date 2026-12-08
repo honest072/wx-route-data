@@ -6,13 +6,27 @@
 "ws": false,
 "ts": false,
 "first": 1796700600,
-"last": 1796758200,
+"last": 1796772600,
 "n": 0,
 "sig": [
 "ZSHA 10 TURB",
 "ZSHA 13 TURB",
+"ZSHA 16 TURB",
 "ZSHA 4 TURB",
 "ZSHA 7 TURB"
+]
+},
+{
+"icao": "WBKK",
+"day": "20261208",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796759100,
+"last": 1796769900,
+"n": 0,
+"sig": [
+"WBFC 6 TS"
 ]
 },
 {
@@ -55,12 +69,12 @@
 {
 "icao": "VMMC",
 "day": "20261208",
-"gmax": 8,
+"gmax": 9,
 "ws": false,
 "ts": true,
 "first": 1796694300,
 "last": 1796763600,
-"n": 1,
+"n": 6,
 "sig": [
 "VHHK 1 TS",
 "ZGZU 1 TS",
@@ -73,12 +87,12 @@
 {
 "icao": "VHHH",
 "day": "20261208",
-"gmax": 0,
+"gmax": 9,
 "ws": false,
-"ts": false,
+"ts": true,
 "first": 1796694300,
 "last": 1796763600,
-"n": 0,
+"n": 2,
 "sig": [
 "VHHK 1 TS",
 "ZGZU 1 TS",
@@ -96,7 +110,7 @@
 "ts": true,
 "first": 1796752800,
 "last": 1796752800,
-"n": 2
+"n": 3
 },
 {
 "icao": "PGUM",

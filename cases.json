@@ -21,7 +21,10 @@
 "ts": true,
 "first": 1796715000,
 "last": 1796718600,
-"n": 4
+"n": 5,
+"sig": [
+"VDPF 1 TS"
+]
 },
 {
 "icao": "VVPQ",
@@ -30,8 +33,21 @@
 "ws": false,
 "ts": true,
 "first": 1796689800,
-"last": 1796689800,
-"n": 2
+"last": 1796733900,
+"n": 2,
+"sig": [
+"VDPF 1 TS"
+]
+},
+{
+"icao": "VTBS",
+"day": "20261208",
+"gmax": 11,
+"ws": true,
+"ts": false,
+"first": 1796725800,
+"last": 1796725800,
+"n": 1
 },
 {
 "icao": "VMMC",
@@ -40,11 +56,12 @@
 "ws": false,
 "ts": false,
 "first": 1796694300,
-"last": 1796723100,
+"last": 1796737500,
 "n": 0,
 "sig": [
 "ZGZU 1 TS",
-"ZGZU 2 TS"
+"ZGZU 2 TS",
+"ZGZU 3 TS"
 ]
 },
 {
@@ -54,11 +71,12 @@
 "ws": false,
 "ts": false,
 "first": 1796694300,
-"last": 1796723100,
+"last": 1796737500,
 "n": 0,
 "sig": [
 "ZGZU 1 TS",
-"ZGZU 2 TS"
+"ZGZU 2 TS",
+"ZGZU 3 TS"
 ]
 },
 {

@@ -30,12 +30,12 @@
 {
 "icao": "VVPQ",
 "day": "20261208",
-"gmax": 2,
+"gmax": 3,
 "ws": false,
 "ts": true,
 "first": 1796689800,
-"last": 1796733900,
-"n": 2,
+"last": 1796736600,
+"n": 4,
 "sig": [
 "VDPF 1 TS"
 ]

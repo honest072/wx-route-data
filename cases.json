@@ -36,9 +36,10 @@
 "ts": true,
 "first": 1796689800,
 "last": 1796743800,
-"n": 13,
+"n": 14,
 "sig": [
-"VDPF 1 TS"
+"VDPF 1 TS",
+"VDPF 2 TS"
 ]
 },
 {
@@ -58,13 +59,15 @@
 "ws": false,
 "ts": false,
 "first": 1796694300,
-"last": 1796751900,
+"last": 1796763600,
 "n": 0,
 "sig": [
+"VHHK 1 TS",
 "ZGZU 1 TS",
 "ZGZU 2 TS",
 "ZGZU 3 TS",
-"ZGZU 4 TS"
+"ZGZU 4 TS",
+"ZGZU 5 TS"
 ]
 },
 {
@@ -74,14 +77,26 @@
 "ws": false,
 "ts": false,
 "first": 1796694300,
-"last": 1796751900,
+"last": 1796763600,
 "n": 0,
 "sig": [
+"VHHK 1 TS",
 "ZGZU 1 TS",
 "ZGZU 2 TS",
 "ZGZU 3 TS",
-"ZGZU 4 TS"
+"ZGZU 4 TS",
+"ZGZU 5 TS"
 ]
+},
+{
+"icao": "RPVM",
+"day": "20261208",
+"gmax": 11,
+"ws": false,
+"ts": true,
+"first": 1796752800,
+"last": 1796752800,
+"n": 1
 },
 {
 "icao": "PGUM",

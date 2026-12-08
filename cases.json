@@ -35,7 +35,7 @@
 "ws": false,
 "ts": true,
 "first": 1796689800,
-"last": 1796743800,
+"last": 1796762400,
 "n": 14,
 "sig": [
 "VDPF 1 TS",
@@ -55,12 +55,12 @@
 {
 "icao": "VMMC",
 "day": "20261208",
-"gmax": 0,
+"gmax": 8,
 "ws": false,
-"ts": false,
+"ts": true,
 "first": 1796694300,
 "last": 1796763600,
-"n": 0,
+"n": 1,
 "sig": [
 "VHHK 1 TS",
 "ZGZU 1 TS",
@@ -96,7 +96,7 @@
 "ts": true,
 "first": 1796752800,
 "last": 1796752800,
-"n": 1
+"n": 2
 },
 {
 "icao": "PGUM",

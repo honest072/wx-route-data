@@ -7,6 +7,42 @@
 "ts": true,
 "first": 1796689800,
 "last": 1796689800,
+"n": 2
+},
+{
+"icao": "VMMC",
+"day": "20261208",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796694300,
+"last": 1796708700,
+"n": 0,
+"sig": [
+"ZGZU 1 TS"
+]
+},
+{
+"icao": "VHHH",
+"day": "20261208",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796694300,
+"last": 1796708700,
+"n": 0,
+"sig": [
+"ZGZU 1 TS"
+]
+},
+{
+"icao": "PGUM",
+"day": "20261208",
+"gmax": 40,
+"ws": false,
+"ts": false,
+"first": 1796694120,
+"last": 1796694120,
 "n": 1
 },
 {

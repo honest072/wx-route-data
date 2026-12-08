@@ -6,9 +6,10 @@
 "ws": false,
 "ts": false,
 "first": 1796700600,
-"last": 1796729400,
+"last": 1796743800,
 "n": 0,
 "sig": [
+"ZSHA 10 TURB",
 "ZSHA 4 TURB",
 "ZSHA 7 TURB"
 ]
@@ -20,7 +21,7 @@
 "ws": false,
 "ts": true,
 "first": 1796715000,
-"last": 1796718600,
+"last": 1796733900,
 "n": 5,
 "sig": [
 "VDPF 1 TS"
@@ -47,7 +48,7 @@
 "ts": false,
 "first": 1796725800,
 "last": 1796725800,
-"n": 1
+"n": 2
 },
 {
 "icao": "VMMC",

@@ -6,11 +6,22 @@
 "ws": false,
 "ts": false,
 "first": 1796700600,
-"last": 1796715000,
+"last": 1796729400,
 "n": 0,
 "sig": [
-"ZSHA 4 TURB"
+"ZSHA 4 TURB",
+"ZSHA 7 TURB"
 ]
+},
+{
+"icao": "VVTS",
+"day": "20261208",
+"gmax": 6,
+"ws": false,
+"ts": true,
+"first": 1796715000,
+"last": 1796715000,
+"n": 1
 },
 {
 "icao": "VVPQ",

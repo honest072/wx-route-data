@@ -29,10 +29,11 @@
 "ws": false,
 "ts": false,
 "first": 1796694300,
-"last": 1796708700,
+"last": 1796723100,
 "n": 0,
 "sig": [
-"ZGZU 1 TS"
+"ZGZU 1 TS",
+"ZGZU 2 TS"
 ]
 },
 {
@@ -42,10 +43,11 @@
 "ws": false,
 "ts": false,
 "first": 1796694300,
-"last": 1796708700,
+"last": 1796723100,
 "n": 0,
 "sig": [
-"ZGZU 1 TS"
+"ZGZU 1 TS",
+"ZGZU 2 TS"
 ]
 },
 {

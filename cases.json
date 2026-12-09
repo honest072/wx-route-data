@@ -19,25 +19,27 @@
 "ws": false,
 "ts": true,
 "first": 1796774400,
-"last": 1796779800,
+"last": 1796809500,
 "n": 10,
 "sig": [
 "VHHK 1 TS",
-"ZGZU 1 TS"
+"ZGZU 1 TS",
+"ZGZU 2 TS"
 ]
 },
 {
 "icao": "VHHH",
 "day": "20261209",
-"gmax": 15,
+"gmax": 16,
 "ws": false,
 "ts": true,
 "first": 1796774400,
-"last": 1796787000,
-"n": 23,
+"last": 1796795220,
+"n": 33,
 "sig": [
 "VHHK 1 TS",
-"ZGZU 1 TS"
+"ZGZU 1 TS",
+"ZGZU 2 TS"
 ]
 },
 {

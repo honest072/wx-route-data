@@ -14,16 +14,30 @@
 ]
 },
 {
+"icao": "WBKK",
+"day": "20261209",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1796808600,
+"last": 1796819400,
+"n": 0,
+"sig": [
+"WBFC 7 TS"
+]
+},
+{
 "icao": "VMMC",
 "day": "20261209",
 "gmax": 14,
 "ws": false,
 "ts": true,
 "first": 1796774400,
-"last": 1796809500,
+"last": 1796821200,
 "n": 10,
 "sig": [
 "VHHK 1 TS",
+"VHHK 3 TS",
 "ZGZU 1 TS",
 "ZGZU 2 TS"
 ]
@@ -35,10 +49,11 @@
 "ws": false,
 "ts": true,
 "first": 1796774400,
-"last": 1796796000,
+"last": 1796821200,
 "n": 36,
 "sig": [
 "VHHK 1 TS",
+"VHHK 3 TS",
 "ZGZU 1 TS",
 "ZGZU 2 TS"
 ]

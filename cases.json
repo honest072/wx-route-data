@@ -21,10 +21,11 @@
 "ws": false,
 "ts": false,
 "first": 1796808600,
-"last": 1796819400,
+"last": 1796833800,
 "n": 0,
 "sig": [
-"WBFC 7 TS"
+"WBFC 7 TS",
+"WBFC 8 TS"
 ]
 },
 {
@@ -43,12 +44,12 @@
 {
 "icao": "VVPQ",
 "day": "20261209",
-"gmax": 2,
+"gmax": 6,
 "ws": false,
 "ts": true,
 "first": 1796815800,
-"last": 1796815800,
-"n": 1,
+"last": 1796819400,
+"n": 4,
 "sig": [
 "VVTS 1 TS"
 ]
@@ -111,12 +112,12 @@
 {
 "icao": "RCTP",
 "day": "20261209",
-"gmax": 16,
+"gmax": 25,
 "ws": true,
-"ts": false,
+"ts": true,
 "first": 1796811660,
-"last": 1796815800,
-"n": 4
+"last": 1796823000,
+"n": 7
 },
 {
 "icao": "ZSPD",

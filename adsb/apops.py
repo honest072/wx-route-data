@@ -2,6 +2,7 @@
 사용: python3 -I apops.py d1115 d1116 ...   (run.sh가 호출)
 입력: 같은 폴더의 trace 폴더들, wx/metar/*.json(wxlog 브랜치 보관분), prev/apev.json(이전 주 누적)
 출력: apops.json(앱 표시용 요약) · apev.json(편별 사건 누적, 다음 주 합산용)
+출력 apops.json 의 공항별 hr: 착륙 시각(한국 시각) 시간대별 [착륙, 복행, 홀딩] 편수
 판정(보수적으로 — 애매하면 사건으로 세지 않음)
  · 복행: 목적 공항 8NM 안에서 1,500ft 아래까지 내려온 뒤, 15NM 안에서 다시 1,200ft 이상 올라가고 이후 착륙
  · 홀딩: 착륙 전 60분 안, 공항 70NM 안·4,000~20,000ft에서 15분 동안 누적 선회 330° 이상(관제 지연 유도 포함)
@@ -157,6 +158,9 @@ def main(dirs):
         A = out.setdefault(v['ap'], {'arr': 0, 'ga': 0, 'hold': 0, 'div': 0, 'bins': {}, 'ws': [0, 0, 0, 0], 'nowx': 0})
         f = [1, int(v['ga']), int(v['hold']), int(v['div'])]
         for i, k in enumerate(['arr', 'ga', 'hold', 'div']): A[k] += f[i]
+        # 착륙 시각(한국 시각) 시간대별 [착륙, 복행, 홀딩] — 앱 근거 화면의 '이 시간대 공중 대기 비율'용
+        H = A.setdefault('hr', {}).setdefault(str(dt.datetime.utcfromtimestamp(v['t'] + 9 * 3600).hour), [0, 0, 0])
+        H[0] += 1; H[1] += f[1]; H[2] += f[2]
         w = v.get('wx')
         if not w: A['nowx'] += 1; continue
         B = A['bins'].setdefault(binof(w['g']), [0, 0, 0, 0])

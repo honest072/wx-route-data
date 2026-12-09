@@ -6,9 +6,10 @@
 "ws": false,
 "ts": false,
 "first": 1796787000,
-"last": 1796830200,
+"last": 1796844600,
 "n": 0,
 "sig": [
+"ZSHA 12 TURB",
 "ZSHA 3 TURB",
 "ZSHA 6 TURB",
 "ZSHA 9 TURB"
@@ -116,8 +117,8 @@
 "ws": true,
 "ts": true,
 "first": 1796811660,
-"last": 1796823000,
-"n": 7
+"last": 1796824800,
+"n": 9
 },
 {
 "icao": "ZSPD",

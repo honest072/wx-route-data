@@ -45,25 +45,29 @@
 "ws": false,
 "ts": false,
 "first": 1796907600,
-"last": 1796922000,
+"last": 1796936400,
 "n": 0,
 "sig": [
 "VHHK 1 TS",
-"ZGZU 2 TS"
+"VHHK 2 TS",
+"ZGZU 2 TS",
+"ZGZU 4 TS"
 ]
 },
 {
 "icao": "VHHH",
 "day": "20261210",
-"gmax": 0,
-"ws": false,
+"gmax": 8,
+"ws": true,
 "ts": false,
 "first": 1796907600,
-"last": 1796922000,
-"n": 0,
+"last": 1796925600,
+"n": 1,
 "sig": [
 "VHHK 1 TS",
-"ZGZU 2 TS"
+"VHHK 2 TS",
+"ZGZU 2 TS",
+"ZGZU 4 TS"
 ]
 },
 {
@@ -143,8 +147,8 @@
 "ws": true,
 "ts": false,
 "first": 1796865720,
-"last": 1796921100,
-"n": 25
+"last": 1796922000,
+"n": 29
 },
 {
 "icao": "PGSN",

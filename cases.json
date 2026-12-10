@@ -6,13 +6,14 @@
 "ws": false,
 "ts": false,
 "first": 1796873400,
-"last": 1796931000,
+"last": 1796945400,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
 "ZSHA 2 TURB",
 "ZSHA 3 TURB",
-"ZSHA 5 TURB"
+"ZSHA 5 TURB",
+"ZSHA 7 TURB"
 ]
 },
 {
@@ -62,7 +63,7 @@
 "ts": false,
 "first": 1796907600,
 "last": 1796925600,
-"n": 1,
+"n": 2,
 "sig": [
 "VHHK 1 TS",
 "VHHK 2 TS",
@@ -147,8 +148,8 @@
 "ws": true,
 "ts": false,
 "first": 1796865720,
-"last": 1796922000,
-"n": 29
+"last": 1796934600,
+"n": 32
 },
 {
 "icao": "PGSN",

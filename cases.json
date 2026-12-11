@@ -20,11 +20,12 @@
 "ws": false,
 "ts": false,
 "first": 1796950800,
-"last": 1796983200,
+"last": 1796998500,
 "n": 0,
 "sig": [
 "VHHK 1 TS",
 "VHHK 2 TS",
+"VHHK 4 TS",
 "ZGZU 1 TS",
 "ZGZU 2 TS"
 ]
@@ -36,11 +37,12 @@
 "ws": false,
 "ts": false,
 "first": 1796950800,
-"last": 1796983200,
+"last": 1796998500,
 "n": 0,
 "sig": [
 "VHHK 1 TS",
 "VHHK 2 TS",
+"VHHK 4 TS",
 "ZGZU 1 TS",
 "ZGZU 2 TS"
 ]
@@ -62,11 +64,12 @@
 "ws": false,
 "ts": false,
 "first": 1796963580,
-"last": 1796981400,
+"last": 1796995380,
 "n": 0,
 "sig": [
 "RJJJ V01 TURB",
-"RJJJ V02 TURB"
+"RJJJ V02 TURB",
+"RJJJ V03 TURB"
 ]
 },
 {
@@ -89,11 +92,12 @@
 "ws": false,
 "ts": false,
 "first": 1796963580,
-"last": 1796981400,
+"last": 1796995380,
 "n": 0,
 "sig": [
 "RJJJ V01 TURB",
-"RJJJ V02 TURB"
+"RJJJ V02 TURB",
+"RJJJ V03 TURB"
 ]
 },
 {
@@ -117,10 +121,11 @@
 "ws": false,
 "ts": false,
 "first": 1796963580,
-"last": 1796977980,
+"last": 1796995380,
 "n": 0,
 "sig": [
-"RJJJ V01 TURB"
+"RJJJ V01 TURB",
+"RJJJ V03 TURB"
 ]
 },
 {
@@ -130,10 +135,11 @@
 "ws": false,
 "ts": false,
 "first": 1796967000,
-"last": 1796981400,
+"last": 1796995380,
 "n": 0,
 "sig": [
-"RJJJ V02 TURB"
+"RJJJ V02 TURB",
+"RJJJ V03 TURB"
 ]
 },
 {

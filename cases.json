@@ -6,11 +6,12 @@
 "ws": false,
 "ts": false,
 "first": 1797046200,
-"last": 1797075000,
+"last": 1797089400,
 "n": 0,
 "sig": [
 "ZSHA 3 TURB",
-"ZSHA 5 TURB"
+"ZSHA 5 TURB",
+"ZSHA 6 TURB"
 ]
 },
 {
@@ -21,7 +22,7 @@
 "ts": true,
 "first": 1797073200,
 "last": 1797073200,
-"n": 1
+"n": 2
 },
 {
 "icao": "VMMC",
@@ -30,10 +31,11 @@
 "ws": false,
 "ts": false,
 "first": 1797068400,
-"last": 1797082800,
+"last": 1797097200,
 "n": 0,
 "sig": [
-"ZGZU 3 TS"
+"ZGZU 3 TS",
+"ZGZU 4 TS"
 ]
 },
 {
@@ -43,10 +45,11 @@
 "ws": false,
 "ts": false,
 "first": 1797068400,
-"last": 1797082800,
+"last": 1797097200,
 "n": 0,
 "sig": [
-"ZGZU 3 TS"
+"ZGZU 3 TS",
+"ZGZU 4 TS"
 ]
 },
 {

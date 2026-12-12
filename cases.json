@@ -33,12 +33,13 @@
 "ws": false,
 "ts": false,
 "first": 1797068400,
-"last": 1797108600,
+"last": 1797123000,
 "n": 0,
 "sig": [
 "ZGZU 3 TS",
 "ZGZU 4 TS",
-"ZGZU 5 TS"
+"ZGZU 5 TS",
+"ZGZU 7 TS"
 ]
 },
 {
@@ -48,12 +49,13 @@
 "ws": true,
 "ts": false,
 "first": 1797068400,
-"last": 1797097200,
+"last": 1797123000,
 "n": 2,
 "sig": [
 "ZGZU 3 TS",
 "ZGZU 4 TS",
-"ZGZU 5 TS"
+"ZGZU 5 TS",
+"ZGZU 7 TS"
 ]
 },
 {

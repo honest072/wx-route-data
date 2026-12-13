@@ -6,10 +6,11 @@
 "ws": false,
 "ts": false,
 "first": 1797132600,
-"last": 1797147000,
+"last": 1797161400,
 "n": 0,
 "sig": [
-"ZSHA 2 TURB"
+"ZSHA 2 TURB",
+"ZSHA 4 TURB"
 ]
 },
 {
@@ -19,7 +20,7 @@
 "ws": false,
 "ts": false,
 "first": 1797123000,
-"last": 1797148200,
+"last": 1797151800,
 "n": 0,
 "sig": [
 "VHHK 1 TS",
@@ -34,7 +35,7 @@
 "ws": false,
 "ts": false,
 "first": 1797123000,
-"last": 1797148200,
+"last": 1797151800,
 "n": 0,
 "sig": [
 "VHHK 1 TS",
@@ -50,7 +51,7 @@
 "ts": true,
 "first": 1797141600,
 "last": 1797141600,
-"n": 1
+"n": 2
 },
 {
 "icao": "RKPK",
@@ -69,12 +70,12 @@
 {
 "icao": "RKPC",
 "day": "20261213",
-"gmax": 0,
-"ws": false,
+"gmax": 13,
+"ws": true,
 "ts": false,
 "first": 1797123600,
 "last": 1797152400,
-"n": 0,
+"n": 1,
 "sig": [
 "RKRR U01 TURB",
 "RKRR U02 TURB"

@@ -1,5 +1,57 @@
 [
 {
+"icao": "VMMC",
+"day": "20261213",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797123000,
+"last": 1797137400,
+"n": 0,
+"sig": [
+"ZGZU 1 TS"
+]
+},
+{
+"icao": "VHHH",
+"day": "20261213",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797123000,
+"last": 1797137400,
+"n": 0,
+"sig": [
+"ZGZU 1 TS"
+]
+},
+{
+"icao": "RKPK",
+"day": "20261213",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797123600,
+"last": 1797138000,
+"n": 0,
+"sig": [
+"RKRR U01 TURB"
+]
+},
+{
+"icao": "RKPC",
+"day": "20261213",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797123600,
+"last": 1797138000,
+"n": 0,
+"sig": [
+"RKRR U01 TURB"
+]
+},
+{
 "icao": "ZSPD",
 "day": "20261212",
 "gmax": 0,

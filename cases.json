@@ -2,12 +2,12 @@
 {
 "icao": "ZSPD",
 "day": "20261213",
-"gmax": 0,
+"gmax": 35,
 "ws": false,
 "ts": false,
 "first": 1797132600,
 "last": 1797175800,
-"n": 0,
+"n": 1,
 "sig": [
 "ZSHA 2 TURB",
 "ZSHA 4 TURB",
@@ -88,7 +88,7 @@
 "ws": false,
 "ts": false,
 "first": 1797123600,
-"last": 1797173280,
+"last": 1797181200,
 "n": 0,
 "sig": [
 "RJJJ C01 TURB",
@@ -106,7 +106,7 @@
 "ws": true,
 "ts": false,
 "first": 1797123600,
-"last": 1797159600,
+"last": 1797181200,
 "n": 7,
 "sig": [
 "RKRR U01 TURB",

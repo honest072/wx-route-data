@@ -39,14 +39,24 @@
 "n": 2
 },
 {
+"icao": "VHHH",
+"day": "20261214",
+"gmax": 9,
+"ws": true,
+"ts": false,
+"first": 1797273000,
+"last": 1797273000,
+"n": 1
+},
+{
 "icao": "RKPC",
 "day": "20261214",
-"gmax": 0,
-"ws": false,
+"gmax": 13,
+"ws": true,
 "ts": false,
 "first": 1797224400,
-"last": 1797253200,
-"n": 0,
+"last": 1797271200,
+"n": 2,
 "sig": [
 "RKRR U02 TURB",
 "RKRR U03 TURB"
@@ -70,7 +80,7 @@
 "ts": false,
 "first": 1797215940,
 "last": 1797265800,
-"n": 32
+"n": 34
 },
 {
 "icao": "PGSN",

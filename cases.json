@@ -56,8 +56,8 @@
 "ws": true,
 "ts": false,
 "first": 1797224400,
-"last": 1797280500,
-"n": 6,
+"last": 1797285600,
+"n": 10,
 "sig": [
 "RKRR U02 TURB",
 "RKRR U03 TURB"
@@ -80,8 +80,8 @@
 "ws": true,
 "ts": false,
 "first": 1797215940,
-"last": 1797280200,
-"n": 40
+"last": 1797282000,
+"n": 43
 },
 {
 "icao": "PGSN",

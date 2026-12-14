@@ -6,11 +6,35 @@
 "ws": false,
 "ts": false,
 "first": 1797219000,
-"last": 1797233400,
+"last": 1797247800,
 "n": 0,
 "sig": [
-"ZSHA 2 TURB"
+"ZSHA 2 TURB",
+"ZSHA 5 TURB"
 ]
+},
+{
+"icao": "WBKK",
+"day": "20261214",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797233400,
+"last": 1797244200,
+"n": 0,
+"sig": [
+"WBFC 1 TS"
+]
+},
+{
+"icao": "VVTS",
+"day": "20261214",
+"gmax": 10,
+"ws": false,
+"ts": true,
+"first": 1797237000,
+"last": 1797237000,
+"n": 1
 },
 {
 "icao": "RKPC",
@@ -32,18 +56,28 @@
 "ws": true,
 "ts": false,
 "first": 1797226200,
-"last": 1797226200,
-"n": 1
+"last": 1797229800,
+"n": 2
 },
 {
 "icao": "RCTP",
 "day": "20261214",
-"gmax": 17,
+"gmax": 19,
 "ws": true,
 "ts": false,
 "first": 1797215940,
-"last": 1797228000,
-"n": 4
+"last": 1797237000,
+"n": 11
+},
+{
+"icao": "PGSN",
+"day": "20261214",
+"gmax": 20,
+"ws": false,
+"ts": true,
+"first": 1797231900,
+"last": 1797231900,
+"n": 1
 },
 {
 "icao": "ZSPD",

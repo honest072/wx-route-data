@@ -13,14 +13,37 @@
 ]
 },
 {
+"icao": "RKPC",
+"day": "20261214",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797224400,
+"last": 1797238800,
+"n": 0,
+"sig": [
+"RKRR U02 TURB"
+]
+},
+{
+"icao": "RJAA",
+"day": "20261214",
+"gmax": 19,
+"ws": true,
+"ts": false,
+"first": 1797226200,
+"last": 1797226200,
+"n": 1
+},
+{
 "icao": "RCTP",
 "day": "20261214",
 "gmax": 17,
 "ws": true,
 "ts": false,
 "first": 1797215940,
-"last": 1797217200,
-"n": 2
+"last": 1797228000,
+"n": 4
 },
 {
 "icao": "ZSPD",

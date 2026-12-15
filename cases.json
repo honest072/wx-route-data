@@ -59,10 +59,11 @@
 "ws": false,
 "ts": false,
 "first": 1797354000,
-"last": 1797368400,
+"last": 1797382800,
 "n": 0,
 "sig": [
-"RKRR V01 TURB"
+"RKRR V01 TURB",
+"RKRR V02 TURB"
 ]
 },
 {
@@ -72,10 +73,11 @@
 "ws": false,
 "ts": false,
 "first": 1797354000,
-"last": 1797368400,
+"last": 1797382800,
 "n": 0,
 "sig": [
-"RKRR V01 TURB"
+"RKRR V01 TURB",
+"RKRR V02 TURB"
 ]
 },
 {
@@ -85,10 +87,11 @@
 "ws": false,
 "ts": false,
 "first": 1797339600,
-"last": 1797354000,
+"last": 1797382800,
 "n": 0,
 "sig": [
-"RKRR U01 TURB"
+"RKRR U01 TURB",
+"RKRR V02 TURB"
 ]
 },
 {
@@ -98,10 +101,24 @@
 "ws": true,
 "ts": false,
 "first": 1797292800,
-"last": 1797350400,
+"last": 1797382800,
 "n": 17,
 "sig": [
-"RKRR U01 TURB"
+"RKRR U01 TURB",
+"RKRR V02 TURB"
+]
+},
+{
+"icao": "RKJB",
+"day": "20261215",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797368400,
+"last": 1797382800,
+"n": 0,
+"sig": [
+"RKRR V02 TURB"
 ]
 },
 {

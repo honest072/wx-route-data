@@ -1,15 +1,36 @@
 [
 {
+"icao": "RPVM",
+"day": "20261215",
+"gmax": 12,
+"ws": false,
+"ts": true,
+"first": 1797292800,
+"last": 1797292800,
+"n": 1
+},
+{
+"icao": "RKPC",
+"day": "20261215",
+"gmax": 7,
+"ws": true,
+"ts": false,
+"first": 1797292800,
+"last": 1797292800,
+"n": 1
+},
+{
 "icao": "ZSPD",
 "day": "20261214",
 "gmax": 0,
 "ws": false,
 "ts": false,
 "first": 1797219000,
-"last": 1797291000,
+"last": 1797305400,
 "n": 0,
 "sig": [
 "ZSHA 11 TURB",
+"ZSHA 12 TURB",
 "ZSHA 2 TURB",
 "ZSHA 5 TURB",
 "ZSHA 6 TURB",
@@ -56,8 +77,8 @@
 "ws": true,
 "ts": false,
 "first": 1797224400,
-"last": 1797285600,
-"n": 10,
+"last": 1797289200,
+"n": 12,
 "sig": [
 "RKRR U02 TURB",
 "RKRR U03 TURB"

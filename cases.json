@@ -26,6 +26,32 @@
 "n": 6
 },
 {
+"icao": "RKTU",
+"day": "20261215",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797354000,
+"last": 1797368400,
+"n": 0,
+"sig": [
+"RKRR V01 TURB"
+]
+},
+{
+"icao": "RKTN",
+"day": "20261215",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797354000,
+"last": 1797368400,
+"n": 0,
+"sig": [
+"RKRR V01 TURB"
+]
+},
+{
 "icao": "RKPK",
 "day": "20261215",
 "gmax": 0,
@@ -59,7 +85,7 @@
 "ts": false,
 "first": 1797310920,
 "last": 1797350400,
-"n": 3
+"n": 4
 },
 {
 "icao": "ZSPD",

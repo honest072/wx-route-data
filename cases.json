@@ -25,6 +25,19 @@
 "n": 6
 },
 {
+"icao": "RKPK",
+"day": "20261215",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797339600,
+"last": 1797354000,
+"n": 0,
+"sig": [
+"RKRR U01 TURB"
+]
+},
+{
 "icao": "RKPC",
 "day": "20261215",
 "gmax": 13,
@@ -32,7 +45,10 @@
 "ts": false,
 "first": 1797292800,
 "last": 1797332400,
-"n": 13
+"n": 15,
+"sig": [
+"RKRR U01 TURB"
+]
 },
 {
 "icao": "RCTP",

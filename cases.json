@@ -6,12 +6,13 @@
 "ws": false,
 "ts": false,
 "first": 1797305400,
-"last": 1797348600,
+"last": 1797363000,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
 "ZSHA 3 TURB",
-"ZSHA 5 TURB"
+"ZSHA 5 TURB",
+"ZSHA 8 TURB"
 ]
 },
 {
@@ -44,8 +45,8 @@
 "ws": true,
 "ts": false,
 "first": 1797292800,
-"last": 1797332400,
-"n": 15,
+"last": 1797350400,
+"n": 17,
 "sig": [
 "RKRR U01 TURB"
 ]
@@ -57,8 +58,8 @@
 "ws": true,
 "ts": false,
 "first": 1797310920,
-"last": 1797310920,
-"n": 1
+"last": 1797350400,
+"n": 3
 },
 {
 "icao": "ZSPD",

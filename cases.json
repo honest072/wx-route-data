@@ -6,11 +6,12 @@
 "ws": false,
 "ts": false,
 "first": 1797391800,
-"last": 1797420600,
+"last": 1797435000,
 "n": 0,
 "sig": [
 "ZSHA 2 TURB",
-"ZSHA 3 TURB"
+"ZSHA 3 TURB",
+"ZSHA 5 TURB"
 ]
 },
 {
@@ -20,11 +21,12 @@
 "ws": false,
 "ts": false,
 "first": 1797391800,
-"last": 1797420600,
+"last": 1797435000,
 "n": 0,
 "sig": [
 "ZGZU 1 TS",
-"ZGZU 2 TS"
+"ZGZU 2 TS",
+"ZGZU 3 TURB"
 ]
 },
 {
@@ -34,11 +36,12 @@
 "ws": false,
 "ts": false,
 "first": 1797391800,
-"last": 1797420600,
+"last": 1797435000,
 "n": 0,
 "sig": [
 "ZGZU 1 TS",
-"ZGZU 2 TS"
+"ZGZU 2 TS",
+"ZGZU 3 TURB"
 ]
 },
 {
@@ -49,7 +52,7 @@
 "ts": true,
 "first": 1797408000,
 "last": 1797415200,
-"n": 11
+"n": 13
 },
 {
 "icao": "RKPC",
@@ -69,7 +72,7 @@
 "ts": false,
 "first": 1797411660,
 "last": 1797411660,
-"n": 3
+"n": 4
 },
 {
 "icao": "ZSPD",

@@ -55,6 +55,19 @@
 "n": 13
 },
 {
+"icao": "RKPK",
+"day": "20261216",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797424200,
+"last": 1797438600,
+"n": 0,
+"sig": [
+"RJJJ I01 TURB"
+]
+},
+{
 "icao": "RKPC",
 "day": "20261216",
 "gmax": 30,
@@ -63,6 +76,45 @@
 "first": 1797386400,
 "last": 1797404400,
 "n": 17
+},
+{
+"icao": "RJOM",
+"day": "20261216",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797424200,
+"last": 1797438600,
+"n": 0,
+"sig": [
+"RJJJ I01 TURB"
+]
+},
+{
+"icao": "RJFF",
+"day": "20261216",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797424200,
+"last": 1797438600,
+"n": 0,
+"sig": [
+"RJJJ I01 TURB"
+]
+},
+{
+"icao": "RJBB",
+"day": "20261216",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797424200,
+"last": 1797438600,
+"n": 0,
+"sig": [
+"RJJJ I01 TURB"
+]
 },
 {
 "icao": "RCTP",

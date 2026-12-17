@@ -42,6 +42,16 @@
 ]
 },
 {
+"icao": "RPVM",
+"day": "20261217",
+"gmax": 12,
+"ws": false,
+"ts": true,
+"first": 1797501600,
+"last": 1797502440,
+"n": 2
+},
+{
 "icao": "RJCC",
 "day": "20261217",
 "gmax": 3,
@@ -52,6 +62,19 @@
 "n": 3
 },
 {
+"icao": "RJAA",
+"day": "20261217",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797503400,
+"last": 1797517800,
+"n": 0,
+"sig": [
+"RJJJ J01 TURB"
+]
+},
+{
 "icao": "RCTP",
 "day": "20261217",
 "gmax": 13,
@@ -59,7 +82,7 @@
 "ts": false,
 "first": 1797478860,
 "last": 1797498000,
-"n": 30
+"n": 33
 },
 {
 "icao": "PGSN",
@@ -69,7 +92,7 @@
 "ts": true,
 "first": 1797479520,
 "last": 1797494940,
-"n": 25
+"n": 26
 },
 {
 "icao": "ZSPD",

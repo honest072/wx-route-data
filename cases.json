@@ -35,8 +35,8 @@
 "ws": true,
 "ts": false,
 "first": 1797468000,
-"last": 1797512400,
-"n": 5,
+"last": 1797516000,
+"n": 8,
 "sig": [
 "ZGZU 1 TS",
 "ZGZU 2 TS"
@@ -109,7 +109,7 @@
 "ts": false,
 "first": 1797478860,
 "last": 1797510600,
-"n": 40
+"n": 45
 },
 {
 "icao": "PGSN",

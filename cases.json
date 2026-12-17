@@ -35,8 +35,8 @@
 "ws": true,
 "ts": false,
 "first": 1797468000,
-"last": 1797507000,
-"n": 2,
+"last": 1797512400,
+"n": 5,
 "sig": [
 "ZGZU 1 TS",
 "ZGZU 2 TS"
@@ -51,6 +51,32 @@
 "first": 1797501600,
 "last": 1797502440,
 "n": 4
+},
+{
+"icao": "RKTN",
+"day": "20261217",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797512400,
+"last": 1797526800,
+"n": 0,
+"sig": [
+"RKRR U01 TURB"
+]
+},
+{
+"icao": "RKPK",
+"day": "20261217",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797512400,
+"last": 1797526800,
+"n": 0,
+"sig": [
+"RKRR U01 TURB"
+]
 },
 {
 "icao": "RJCC",
@@ -82,8 +108,8 @@
 "ws": true,
 "ts": false,
 "first": 1797478860,
-"last": 1797507180,
-"n": 35
+"last": 1797510600,
+"n": 40
 },
 {
 "icao": "PGSN",

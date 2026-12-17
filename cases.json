@@ -19,10 +19,11 @@
 "ws": false,
 "ts": false,
 "first": 1797468000,
-"last": 1797482400,
+"last": 1797496800,
 "n": 0,
 "sig": [
-"ZGZU 1 TS"
+"ZGZU 1 TS",
+"ZGZU 2 TS"
 ]
 },
 {
@@ -32,10 +33,11 @@
 "ws": false,
 "ts": false,
 "first": 1797468000,
-"last": 1797482400,
+"last": 1797496800,
 "n": 0,
 "sig": [
-"ZGZU 1 TS"
+"ZGZU 1 TS",
+"ZGZU 2 TS"
 ]
 },
 {
@@ -55,8 +57,8 @@
 "ws": true,
 "ts": false,
 "first": 1797478860,
-"last": 1797478860,
-"n": 1
+"last": 1797480000,
+"n": 3
 },
 {
 "icao": "PGSN",
@@ -65,8 +67,8 @@
 "ws": false,
 "ts": true,
 "first": 1797479520,
-"last": 1797479640,
-"n": 2
+"last": 1797480600,
+"n": 5
 },
 {
 "icao": "ZSPD",

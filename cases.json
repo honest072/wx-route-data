@@ -6,12 +6,13 @@
 "ws": false,
 "ts": false,
 "first": 1797478200,
-"last": 1797521400,
+"last": 1797535800,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
 "ZSHA 3 TURB",
-"ZSHA 5 TURB"
+"ZSHA 5 TURB",
+"ZSHA 7 TURB"
 ]
 },
 {
@@ -36,7 +37,7 @@
 "ts": false,
 "first": 1797468000,
 "last": 1797516000,
-"n": 10,
+"n": 12,
 "sig": [
 "ZGZU 1 TS",
 "ZGZU 2 TS"

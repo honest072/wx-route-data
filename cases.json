@@ -51,7 +51,7 @@
 "ts": false,
 "first": 1797468000,
 "last": 1797530400,
-"n": 15,
+"n": 16,
 "sig": [
 "ZGZU 1 TS",
 "ZGZU 2 TS"
@@ -64,8 +64,8 @@
 "ws": false,
 "ts": true,
 "first": 1797501600,
-"last": 1797534000,
-"n": 12
+"last": 1797537600,
+"n": 16
 },
 {
 "icao": "RKTN",
@@ -121,12 +121,12 @@
 {
 "icao": "RCTP",
 "day": "20261217",
-"gmax": 17,
+"gmax": 18,
 "ws": true,
 "ts": false,
 "first": 1797478860,
-"last": 1797535800,
-"n": 51
+"last": 1797539400,
+"n": 55
 },
 {
 "icao": "PGSN",

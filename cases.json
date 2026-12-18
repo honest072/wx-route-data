@@ -34,11 +34,12 @@
 "ws": false,
 "ts": false,
 "first": 1797554400,
-"last": 1797568800,
+"last": 1797600600,
 "n": 0,
 "sig": [
 "ZGZU 1 TS",
-"ZGZU 2 TS"
+"ZGZU 2 TS",
+"ZGZU 3 TS"
 ]
 },
 {
@@ -48,11 +49,12 @@
 "ws": false,
 "ts": false,
 "first": 1797554400,
-"last": 1797568800,
+"last": 1797600600,
 "n": 0,
 "sig": [
 "ZGZU 1 TS",
-"ZGZU 2 TS"
+"ZGZU 2 TS",
+"ZGZU 3 TS"
 ]
 },
 {
@@ -86,8 +88,8 @@
 "ws": true,
 "ts": false,
 "first": 1797552240,
-"last": 1797582600,
-"n": 8
+"last": 1797586260,
+"n": 12
 },
 {
 "icao": "PGUM",

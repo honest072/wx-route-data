@@ -13,6 +13,19 @@
 ]
 },
 {
+"icao": "WBKK",
+"day": "20261218",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797568200,
+"last": 1797579000,
+"n": 0,
+"sig": [
+"WBFC 2 TS"
+]
+},
+{
 "icao": "VMMC",
 "day": "20261218",
 "gmax": 0,

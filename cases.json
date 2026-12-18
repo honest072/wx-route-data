@@ -74,11 +74,12 @@
 "ws": false,
 "ts": false,
 "first": 1797562320,
-"last": 1797590460,
+"last": 1797604200,
 "n": 0,
 "sig": [
 "RJJJ K01 TURB",
-"RJJJ K02 TURB"
+"RJJJ K02 TURB",
+"RJJJ K03 TURB"
 ]
 },
 {
@@ -88,8 +89,8 @@
 "ws": true,
 "ts": false,
 "first": 1797552240,
-"last": 1797586260,
-"n": 12
+"last": 1797588000,
+"n": 17
 },
 {
 "icao": "PGUM",

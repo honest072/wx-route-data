@@ -28,6 +28,19 @@
 ]
 },
 {
+"icao": "RJAA",
+"day": "20261218",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797562320,
+"last": 1797576720,
+"n": 0,
+"sig": [
+"RJJJ K01 TURB"
+]
+},
+{
 "icao": "RCTP",
 "day": "20261218",
 "gmax": 24,
@@ -35,7 +48,7 @@
 "ts": false,
 "first": 1797552240,
 "last": 1797553800,
-"n": 4
+"n": 6
 },
 {
 "icao": "ZSPD",

@@ -77,6 +77,16 @@
 "n": 6
 },
 {
+"icao": "PGUM",
+"day": "20261218",
+"gmax": 36,
+"ws": false,
+"ts": false,
+"first": 1797570660,
+"last": 1797571080,
+"n": 2
+},
+{
 "icao": "ZSPD",
 "day": "20261217",
 "gmax": 0,

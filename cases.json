@@ -6,10 +6,11 @@
 "ws": false,
 "ts": false,
 "first": 1797564600,
-"last": 1797579000,
+"last": 1797593400,
 "n": 0,
 "sig": [
-"ZSHA 1 TURB"
+"ZSHA 1 TURB",
+"ZSHA 3 TURB"
 ]
 },
 {
@@ -19,10 +20,11 @@
 "ws": false,
 "ts": false,
 "first": 1797568200,
-"last": 1797579000,
+"last": 1797589800,
 "n": 0,
 "sig": [
-"WBFC 2 TS"
+"WBFC 2 TS",
+"WBFC 3 TS"
 ]
 },
 {
@@ -84,8 +86,8 @@
 "ws": true,
 "ts": false,
 "first": 1797552240,
-"last": 1797553800,
-"n": 6
+"last": 1797582600,
+"n": 8
 },
 {
 "icao": "PGUM",

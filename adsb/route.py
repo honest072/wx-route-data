@@ -11,6 +11,7 @@
 - 양끝 4%는 비움(활주로 방향에 따라 갈리는 이착륙 구간) — 앱이 공항 좌표로 잇는다
 - 완화 단계(2026-12-03): 엄격 기준(1편 관측 칸 40%)으로 8편이 안 되면 25%로 낮춰 다시 계산. 737 결과가 있으면 다른 기종은 섞지 않고,
   3편 이상 관측된 칸은 직선으로 메우지 않고 실측 중앙값을 씀. 결과는 최고 'part'(relax:1 표시) — 'ok'로 올리지 않음
+- 단계 선택(2026-12-18): 엄격 기준 결과가 'gap'·'wide'이면 완화 기준도 계산해 더 나은 쪽을 씀. 'ok'·'unsure'·엄격 'part'는 그대로
 """
 import sys, os, glob, json, math, statistics, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -170,40 +171,51 @@ def main(dirs, today=None):
     out = {}; days_all = max(1, (today - s0).days + 1)
     for key, F in sorted(store.items()):
         a, b = key.split('-'); A, B = AP[a], AP[b]; L = nm(A, B)
-        rows = list(F.values()); res = None; relax = False
+        rows = list(F.values())
+        def search(mo, relax):
+            res = None
+            for only737 in (True, False):
+                if relax and not only737 and res: break   # 완화 단계는 737 결과가 있으면 다른 기종(다른 항로 가능)을 섞지 않음
+                for W in [14, 28, 42, 56, 84, 120, 183]:
+                    W = min(W, days_all); since = (today - dt.timedelta(days=W)).strftime('%Y%m%d')
+                    P = [v[3:] for v in rows if v[0] >= since and (v[1] or not only737)]
+                    P = [q for q in P if sum(x is not None for x in q) >= NB * mo]
+                    if len(P) >= 8:
+                        G = two_groups(P); lanes = None
+                        if G:
+                            g1, g2 = G; c1 = consensus(g1, max(3, len(g1) // 3)); c2 = consensus(g2, max(3, len(g2) // 3))
+                            if len(g2) / len(P) >= 0.35 and dev(c1, c2) > 15:
+                                lanes = [round(len(g1) / len(P), 2), round(len(g2) / len(P), 2)]; P = g1
+                        c, cov, sp, n, gp = build(P, relax)
+                        res = (c, cov, sp, n, W, only737, lanes, gp)
+                        if n >= NEED and cov >= COV and gp * L * (HI - LO) / NB <= 80: break
+                    if W >= days_all: break
+                if res and res[3] >= NEED and res[1] >= COV and res[7] * L * (HI - LO) / NB <= 80: break
+            return res
+        def grade(res, relax):
+            c, cov, sp, n, W, only737, lanes, gp = res
+            gnm = round(gp * L * (HI - LO) / NB)   # 중간 빈 구간 길이(NM) — 그 사이는 곧게 이음
+            if gp >= 100: return 'unsure', gnm      # 공백 구간을 다른 경로로 지나는 편이 있음 → 기존 경로 유지
+            if relax:   # 완화 기준으로 만든 경로: 관측이 적은 편까지 쓴 것이므로 'ok'로 올리지 않음
+                return ('part' if n >= 12 and cov >= 0.35 and sp <= 8 else 'wide' if sp > 12 else 'gap'), gnm
+            # 사용 가능: 8편 이상 · 퍼짐 12NM 이하 · 실제 관측 칸 40% 이상 · 중간 빈 구간 80NM 이하
+            return ('ok' if n >= 8 and cov >= 0.4 and gnm <= 80 and sp <= 12 else
+                    'part' if n >= 12 and cov >= 0.4 and sp <= 8 else          # 바다 위 등 수신 공백이 길어 그 구간은 관측점 사이 직선
+                    'wide' if sp > 12 else 'gap'), gnm
+        # 엄격 기준 결과가 '사용 가능'이 아니면 완화 기준도 계산해 더 나은 쪽을 고름
+        # (2026-12-18: 엄격 기준으로 8편만 채워지면 품질이 낮아도 완화 단계를 건너뛰어, 자료가 늘수록 '일부'가 '공백'으로 떨어지던 문제)
+        RANK = {'ok': 4, 'unsure': 3.5, 'part': 3, 'wide': 1, 'gap': 0}   # 'unsure'(공백을 다른 길로 지나는 편 있음)는 주의 표시라 완화 결과로 덮지 않음
+        best = None
         for mo in MINOBS:
-          relax = mo < MINOBS[0]
-          for only737 in (True, False):
-              if relax and not only737 and res: break   # 완화 단계는 737 결과가 있으면 다른 기종(다른 항로 가능)을 섞지 않음
-              for W in [14, 28, 42, 56, 84, 120, 183]:
-                  W = min(W, days_all); since = (today - dt.timedelta(days=W)).strftime('%Y%m%d')
-                  P = [v[3:] for v in rows if v[0] >= since and (v[1] or not only737)]
-                  P = [q for q in P if sum(x is not None for x in q) >= NB * mo]
-                  if len(P) >= 8:
-                      G = two_groups(P); lanes = None
-                      if G:
-                          g1, g2 = G; c1 = consensus(g1, max(3, len(g1) // 3)); c2 = consensus(g2, max(3, len(g2) // 3))
-                          if len(g2) / len(P) >= 0.35 and dev(c1, c2) > 15:
-                              lanes = [round(len(g1) / len(P), 2), round(len(g2) / len(P), 2)]; P = g1
-                      c, cov, sp, n, gp = build(P, relax)
-                      res = (c, cov, sp, n, W, only737, lanes, gp)
-                      if n >= NEED and cov >= COV and gp * L * (HI - LO) / NB <= 80: break
-                  if W >= days_all: break
-              if res and res[3] >= NEED and res[1] >= COV and res[7] * L * (HI - LO) / NB <= 80: break
-          if res: break
-        if not res:
+            rx = mo < MINOBS[0]; r = search(mo, rx)
+            if not r: continue
+            q, gnm = grade(r, rx)
+            if best is None or RANK[q] > RANK[best[1]]: best = (r, q, gnm, rx)
+            if q == 'ok': break
+        if not best:
             out[key] = {'n': len(rows), 'qual': 'few'}; continue
-        c, cov, sp, n, W, only737, lanes, gp = res
-        # 사용 가능: 8편 이상 · 퍼짐 12NM 이하 · 실제 관측 칸 40% 이상 · 중간 빈 구간 80NM 이하
-        # (양끝 빈 칸은 앱이 공항까지 곧게 이음 — 제주 부근 저고도처럼 수신이 안 되는 곳)
-        gnm = round(gp * L * (HI - LO) / NB)   # 중간 빈 구간 길이(NM) — 그 사이는 곧게 이음
-        if gp >= 100: out[key] = {'n': n, 'days': W, 'qual': 'unsure', 'cov': round(cov, 2), 'sp': round(sp, 1)}; continue   # 공백 구간을 다른 경로로 지나는 편이 있음 → 기존 경로 유지
-        if relax:   # 완화 기준으로 만든 경로: 관측이 적은 편까지 쓴 것이므로 'ok'로 올리지 않음
-            qual = 'part' if n >= 12 and cov >= 0.35 and sp <= 8 else 'wide' if sp > 12 else 'gap'
-        else:
-          qual = ('ok' if n >= 8 and cov >= 0.4 and gnm <= 80 and sp <= 12 else
-                  'part' if n >= 12 and cov >= 0.4 and sp <= 8 else          # 바다 위 등 수신 공백이 길어 그 구간은 관측점 사이 직선
-                  'wide' if sp > 12 else 'gap')
+        (c, cov, sp, n, W, only737, lanes, gp), qual, gnm, relax = best
+        if qual == 'unsure': out[key] = {'n': n, 'days': W, 'qual': 'unsure', 'cov': round(cov, 2), 'sp': round(sp, 1)}; continue
         o = {'n': n, 'days': W, 'b737': only737, 'cov': round(cov, 2), 'gapNM': gnm, 'sp': round(sp, 1), 'qual': qual, 'w': to_w(A, B, L, c)}
         if relax: o['relax'] = 1
         if lanes: o['lanes'] = lanes

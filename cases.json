@@ -14,6 +14,19 @@
 ]
 },
 {
+"icao": "WBKK",
+"day": "20261219",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797674040,
+"last": 1797682500,
+"n": 0,
+"sig": [
+"WBFC 6 TS"
+]
+},
+{
 "icao": "VMMC",
 "day": "20261219",
 "gmax": 0,
@@ -81,6 +94,32 @@
 "sig": [
 "RKRR V01 TURB",
 "RKRR V02 TURB"
+]
+},
+{
+"icao": "RKPC",
+"day": "20261219",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797674400,
+"last": 1797685200,
+"n": 0,
+"sig": [
+"RKRR X04 TURB"
+]
+},
+{
+"icao": "RKJB",
+"day": "20261219",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797674400,
+"last": 1797685200,
+"n": 0,
+"sig": [
+"RKRR X04 TURB"
 ]
 },
 {

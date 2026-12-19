@@ -75,12 +75,13 @@
 "ws": false,
 "ts": false,
 "first": 1797642000,
-"last": 1797699600,
+"last": 1797714000,
 "n": 0,
 "sig": [
 "RKRR V01 TURB",
 "RKRR V02 TURB",
-"RKRR X05 TURB"
+"RKRR X05 TURB",
+"RKRR X07 TURB"
 ]
 },
 {
@@ -90,10 +91,11 @@
 "ws": false,
 "ts": false,
 "first": 1797685200,
-"last": 1797699600,
+"last": 1797714000,
 "n": 0,
 "sig": [
-"RKRR X05 TURB"
+"RKRR X05 TURB",
+"RKRR X07 TURB"
 ]
 },
 {
@@ -133,10 +135,11 @@
 "ws": false,
 "ts": false,
 "first": 1797685200,
-"last": 1797699600,
+"last": 1797714000,
 "n": 0,
 "sig": [
-"RKRR X05 TURB"
+"RKRR X05 TURB",
+"RKRR X07 TURB"
 ]
 },
 {
@@ -146,11 +149,12 @@
 "ws": false,
 "ts": false,
 "first": 1797674400,
-"last": 1797699600,
+"last": 1797714000,
 "n": 0,
 "sig": [
 "RKRR X04 TURB",
-"RKRR X05 TURB"
+"RKRR X05 TURB",
+"RKRR X07 TURB"
 ]
 },
 {
@@ -160,11 +164,12 @@
 "ws": false,
 "ts": false,
 "first": 1797674400,
-"last": 1797699600,
+"last": 1797714000,
 "n": 0,
 "sig": [
 "RKRR X04 TURB",
-"RKRR X05 TURB"
+"RKRR X05 TURB",
+"RKRR X07 TURB"
 ]
 },
 {
@@ -229,8 +234,8 @@
 "ws": true,
 "ts": false,
 "first": 1797685860,
-"last": 1797698280,
-"n": 36
+"last": 1797701400,
+"n": 50
 },
 {
 "icao": "ZSPD",

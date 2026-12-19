@@ -68,8 +68,18 @@
 "ws": false,
 "ts": true,
 "first": 1797681600,
-"last": 1797681600,
-"n": 3
+"last": 1797717600,
+"n": 4
+},
+{
+"icao": "ROAH",
+"day": "20261219",
+"gmax": 42,
+"ws": false,
+"ts": false,
+"first": 1797717600,
+"last": 1797717600,
+"n": 1
 },
 {
 "icao": "RKTU",
@@ -242,8 +252,8 @@
 "ws": true,
 "ts": false,
 "first": 1797685860,
-"last": 1797715800,
-"n": 78
+"last": 1797719400,
+"n": 84
 },
 {
 "icao": "ZSPD",

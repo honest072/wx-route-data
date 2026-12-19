@@ -34,11 +34,12 @@
 "ws": false,
 "ts": false,
 "first": 1797643800,
-"last": 1797687000,
+"last": 1797701400,
 "n": 0,
 "sig": [
 "ZGZU 1 TS",
-"ZGZU 5 TS"
+"ZGZU 5 TS",
+"ZGZU 8 TURB"
 ]
 },
 {
@@ -48,11 +49,12 @@
 "ws": false,
 "ts": false,
 "first": 1797643800,
-"last": 1797687000,
+"last": 1797701400,
 "n": 0,
 "sig": [
 "ZGZU 1 TS",
-"ZGZU 5 TS"
+"ZGZU 5 TS",
+"ZGZU 8 TURB"
 ]
 },
 {
@@ -63,7 +65,7 @@
 "ts": true,
 "first": 1797681600,
 "last": 1797681600,
-"n": 1
+"n": 2
 },
 {
 "icao": "RKTU",
@@ -218,6 +220,16 @@
 "RJJJ M01 TURB",
 "RJJJ M02 TURB"
 ]
+},
+{
+"icao": "RCTP",
+"day": "20261219",
+"gmax": 28,
+"ws": true,
+"ts": false,
+"first": 1797685860,
+"last": 1797687000,
+"n": 3
 },
 {
 "icao": "ZSPD",

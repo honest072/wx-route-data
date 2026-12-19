@@ -45,10 +45,11 @@
 "ws": false,
 "ts": false,
 "first": 1797642000,
-"last": 1797656400,
+"last": 1797670800,
 "n": 0,
 "sig": [
-"RKRR V01 TURB"
+"RKRR V01 TURB",
+"RKRR V02 TURB"
 ]
 },
 {
@@ -58,10 +59,11 @@
 "ws": false,
 "ts": false,
 "first": 1797642000,
-"last": 1797656400,
+"last": 1797670800,
 "n": 0,
 "sig": [
-"RKRR V01 TURB"
+"RKRR V01 TURB",
+"RKRR V02 TURB"
 ]
 },
 {
@@ -71,10 +73,11 @@
 "ws": false,
 "ts": false,
 "first": 1797642000,
-"last": 1797656400,
+"last": 1797670800,
 "n": 0,
 "sig": [
-"RKRR V01 TURB"
+"RKRR V01 TURB",
+"RKRR V02 TURB"
 ]
 },
 {

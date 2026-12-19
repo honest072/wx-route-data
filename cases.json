@@ -1,5 +1,18 @@
 [
 {
+"icao": "ZSPD",
+"day": "20261219",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797651000,
+"last": 1797665400,
+"n": 0,
+"sig": [
+"ZSHA 1 TURB"
+]
+},
+{
 "icao": "VMMC",
 "day": "20261219",
 "gmax": 0,
@@ -62,6 +75,45 @@
 "n": 0,
 "sig": [
 "RKRR V01 TURB"
+]
+},
+{
+"icao": "RJGG",
+"day": "20261219",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797650880,
+"last": 1797665280,
+"n": 0,
+"sig": [
+"RJJJ M01 TURB"
+]
+},
+{
+"icao": "RJBB",
+"day": "20261219",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797650880,
+"last": 1797665280,
+"n": 0,
+"sig": [
+"RJJJ M01 TURB"
+]
+},
+{
+"icao": "RJAA",
+"day": "20261219",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1797650880,
+"last": 1797665280,
+"n": 0,
+"sig": [
+"RJJJ M01 TURB"
 ]
 },
 {

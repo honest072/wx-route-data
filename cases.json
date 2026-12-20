@@ -132,12 +132,13 @@
 "ws": false,
 "ts": false,
 "first": 1797733020,
-"last": 1797771000,
+"last": 1797820560,
 "n": 0,
 "sig": [
 "RJJJ O01 TURB",
 "RJJJ O02 TURB",
-"RJJJ O03 TURB"
+"RJJJ O03 TURB",
+"RJJJ Y01 TURB"
 ]
 },
 {
@@ -175,13 +176,14 @@
 "ws": false,
 "ts": false,
 "first": 1797733440,
-"last": 1797784860,
+"last": 1797820560,
 "n": 0,
 "sig": [
 "RJJJ O02 TURB",
 "RJJJ O03 TURB",
 "RJJJ O04 TURB",
-"RJJJ Q01 TURB"
+"RJJJ Q01 TURB",
+"RJJJ Y01 TURB"
 ]
 },
 {
@@ -191,8 +193,8 @@
 "ws": true,
 "ts": false,
 "first": 1797724800,
-"last": 1797802200,
-"n": 126
+"last": 1797804000,
+"n": 131
 },
 {
 "icao": "PGUM",

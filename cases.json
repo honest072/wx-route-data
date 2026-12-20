@@ -127,7 +127,8 @@
 "n": 0,
 "sig": [
 "RJJJ O01 TURB",
-"RJJJ O02 TURB"
+"RJJJ O02 TURB",
+"RJJJ O03 TURB"
 ]
 },
 {
@@ -137,8 +138,8 @@
 "ws": true,
 "ts": false,
 "first": 1797751800,
-"last": 1797751800,
-"n": 1
+"last": 1797755400,
+"n": 3
 },
 {
 "icao": "RJBB",
@@ -165,6 +166,7 @@
 "n": 0,
 "sig": [
 "RJJJ O02 TURB",
+"RJJJ O03 TURB",
 "RJJJ Q01 TURB"
 ]
 },
@@ -176,7 +178,7 @@
 "ts": false,
 "first": 1797724800,
 "last": 1797748200,
-"n": 45
+"n": 47
 },
 {
 "icao": "PGUM",
@@ -186,7 +188,7 @@
 "ts": false,
 "first": 1797725760,
 "last": 1797751560,
-"n": 7
+"n": 8
 },
 {
 "icao": "ZSPD",

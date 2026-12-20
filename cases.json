@@ -6,11 +6,12 @@
 "ws": false,
 "ts": false,
 "first": 1797737400,
-"last": 1797766200,
+"last": 1797780600,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
-"ZSHA 3 TURB"
+"ZSHA 3 TURB",
+"ZSHA 4 TURB"
 ]
 },
 {
@@ -144,7 +145,7 @@
 "ws": true,
 "ts": false,
 "first": 1797751800,
-"last": 1797755400,
+"last": 1797774300,
 "n": 6,
 "sig": [
 "RJJJ W01 TURB"
@@ -186,8 +187,8 @@
 "ws": true,
 "ts": false,
 "first": 1797724800,
-"last": 1797762600,
-"n": 51
+"last": 1797766200,
+"n": 58
 },
 {
 "icao": "PGUM",

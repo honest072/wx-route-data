@@ -6,13 +6,14 @@
 "ws": false,
 "ts": false,
 "first": 1797823800,
-"last": 1797881400,
+"last": 1797895800,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
 "ZSHA 2 TURB",
 "ZSHA 5 TURB",
-"ZSHA 7 TURB"
+"ZSHA 7 TURB",
+"ZSHA 8 TURB"
 ]
 },
 {

@@ -1,5 +1,15 @@
 [
 {
+"icao": "RCTP",
+"day": "20261221",
+"gmax": 23,
+"ws": true,
+"ts": false,
+"first": 1797814800,
+"last": 1797816600,
+"n": 2
+},
+{
 "icao": "ZSPD",
 "day": "20261220",
 "gmax": 0,

@@ -19,12 +19,12 @@
 {
 "icao": "RPVM",
 "day": "20261221",
-"gmax": 4,
+"gmax": 6,
 "ws": false,
 "ts": true,
 "first": 1797885060,
-"last": 1797885060,
-"n": 1
+"last": 1797886800,
+"n": 3
 },
 {
 "icao": "RJAA",

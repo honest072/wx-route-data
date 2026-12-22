@@ -6,13 +6,14 @@
 "ws": false,
 "ts": false,
 "first": 1797906600,
-"last": 1797953400,
+"last": 1797967800,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
 "ZSHA 2 TURB",
 "ZSHA 3 TURB",
-"ZSHA 4 TURB"
+"ZSHA 4 TURB",
+"ZSHA 5 TURB"
 ]
 },
 {
@@ -33,7 +34,7 @@
 "ts": false,
 "first": 1797951480,
 "last": 1797951480,
-"n": 1
+"n": 2
 },
 {
 "icao": "PGUM",

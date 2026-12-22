@@ -29,12 +29,12 @@
 {
 "icao": "RCTP",
 "day": "20261222",
-"gmax": 12,
+"gmax": 24,
 "ws": true,
 "ts": false,
 "first": 1797951480,
-"last": 1797951480,
-"n": 2
+"last": 1797955440,
+"n": 6
 },
 {
 "icao": "PGUM",

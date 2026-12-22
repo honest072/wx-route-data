@@ -24,6 +24,16 @@
 "n": 1
 },
 {
+"icao": "PGUM",
+"day": "20261222",
+"gmax": 39,
+"ws": false,
+"ts": false,
+"first": 1797915240,
+"last": 1797915240,
+"n": 1
+},
+{
 "icao": "ZSPD",
 "day": "20261221",
 "gmax": 0,

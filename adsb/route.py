@@ -11,6 +11,13 @@
 - 양끝 4%는 비움(활주로 방향에 따라 갈리는 이착륙 구간) — 앱이 공항 좌표로 잇는다
 - 완화 단계(2026-12-03): 엄격 기준(1편 관측 칸 40%)으로 8편이 안 되면 25%로 낮춰 다시 계산. 737 결과가 있으면 다른 기종은 섞지 않고,
   3편 이상 관측된 칸은 직선으로 메우지 않고 실측 중앙값을 씀. 결과는 최고 'part'(relax:1 표시) — 'ok'로 올리지 않음
+- 노선 확인 강화(2026-12-24): 그동안 항적 양끝이 공항 80NM 안이면 그 노선으로 인정해, 순항 고도로 지나가다 수신이 끊긴 다른 노선 편이 섞였음
+  (예: 칭다오·옌지행 → 인천-웨이하이, 마쓰야마행 → 인천-오이타, 부산발 국제선 → 부산-제주, 발리행 → 인천-코타키나발루).
+  ① 제주항공 편명(sched.json, 동계 스케줄)이 있는 항적은 편명의 노선과 같을 때만 그 노선으로 인정
+  ② 편명의 노선과 다르거나 한쪽 끝이 안 잡힌 항적은, 스케줄 노선의 한쪽 공항에서 낮은 고도로 시작(종료)했으면 관측된 구간만 그 노선에 채택(편명 뒤 '*')
+  ③ 다른 항공사 항적은 양끝이 실제 이륙·착륙 모양(8,000ft 이하이거나 상승·강하 중)일 때만 인정 — 순항 고도 그대로 끊긴 항적 제외
+  ④ 양끝이 잡힌 편만으로 '사용 가능(ok)'이면 '*' 항적은 쓰지 않고, 함께 쓴 결과는 최고 'part'(np = '*' 편수)
+  ⑤ 누적분은 편명으로 노선이 확인되는 제주항공 편과 새 기준으로 확인된 편(편명 뒤 '+')만 남김 — 나머지는 adsb-route-backfill로 다시 채움
 - 단계 선택(2026-12-18): 엄격 기준 결과가 'gap'·'wide'이면 완화 기준도 계산해 더 나은 쪽을 씀. 'ok'·'unsure'·엄격 'part'는 그대로
 """
 import sys, os, glob, json, math, statistics, datetime as dt
@@ -33,6 +40,62 @@ def season_start(d):
     if d >= w: return w
     if d >= s: return s
     return last_sun(d.year - 1, 10)
+
+
+try: SCHED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sched.json'), encoding='utf-8'))
+except Exception: SCHED = {}
+LOWFT = 8000
+
+
+def main_cs(seg):
+    cnt = {}
+    for p in seg:
+        if p['cs']: cnt[p['cs']] = cnt.get(p['cs'], 0) + 1
+    if not cnt: return ''
+    cs = max(cnt, key=cnt.get)
+    return cs if cnt[cs] >= 0.6 * sum(cnt.values()) else ''     # 편명이 섞인 항적(두 편이 이어짐)은 편명 없음으로 봄
+
+
+def end_like(seg, tail):
+    """항적 끝(tail=True) 또는 시작이 실제 착륙·이륙 모양인지: 낮은 고도이거나 강하·상승 중"""
+    A = [p['a'] or 0 for p in seg]; mx = max(A)
+    a0 = A[-1] if tail else A[0]
+    if a0 <= LOWFT: return True
+    k = min(30, len(A) - 1); a1 = A[-1 - k] if tail else A[k]
+    return a1 >= a0 + 1500 and a0 <= mx - 1500     # 순항 고도 그대로 지나가다 끊긴 항적은 제외
+
+
+def by_sched(seg, cs):
+    """제주항공 편명의 스케줄 노선에 맞춰 채택. 조건을 하나라도 벗어나면 버림(보수적)"""
+    r = SCHED[cs][0]; a, b = r.split('-')
+    if len(SCHED[cs]) != 1 or a not in AP or b not in AP or len(seg) < 20: return None
+    A, B = AP[a], AP[b]; L = nm(A, B)
+    s, e = (seg[0]['lat'], seg[0]['lon']), (seg[-1]['lat'], seg[-1]['lon'])
+    o, d = proc.nearest_ap(s, 80), proc.nearest_ap(e, 80)
+    as_, ae = seg[0]['a'] or 0, seg[-1]['a'] or 0
+    so, eo = (o == a and as_ <= LOWFT), (d == b and ae <= LOWFT)
+    if not (so or eo): return None
+    if so and not eo and ae <= LOWFT and d not in (None, b): return None    # 다른 공항에 내림(회항·편명 재사용)
+    if eo and not so and as_ <= LOWFT and o not in (None, a): return None
+    if max((p['a'] or 0) for p in seg) < LOWFT: return None
+    fs, fe = _atxt(A, B, s)[0] / L, _atxt(A, B, e)[0] / L
+    if fe - fs < 0.15: return None                                          # 공항 주변만 잡힌 항적
+    lim = max(250, 0.35 * L)                                                # 대권에서 크게 벗어나는 노선(동남아)도 있어 넉넉히
+    if any(abs(_atxt(A, B, (p['lat'], p['lon']))[1]) > lim for p in seg[::10]): return None
+    return {'key': r, 'rev': False, 'cs': cs + ('' if so and eo else '*'), 'pts': [(p['lat'], p['lon'], p['a'] or 0) for p in seg]}
+
+
+def accept(seg):
+    c = proc.classify(seg); cs = main_cs(seg)
+    if cs in SCHED:
+        if c:
+            o, d = c['key'].split('-'); k = f'{d}-{o}' if c['rev'] else c['key']
+            if k in SCHED[cs]: return c
+        return by_sched(seg, cs)
+    if c and end_like(seg, False) and end_like(seg, True):
+        c['cs'] = (c.get('cs') or '') + '+'      # 새 기준으로 확인된 다른 항공사 편 표시(누적분 정리 때 구분)
+        return c
+    return None
 
 
 def plen(pts):
@@ -144,7 +207,7 @@ def collect(dirs):
                 continue
             is737 = 1 if js.get('t', '') in T737 else 0
             for seg in proc.segments(js):
-                c = proc.classify(seg)
+                c = accept(seg)
                 if not c: continue
                 o, d = c['key'].split('-')
                 key = f'{d}-{o}' if c['rev'] else c['key']
@@ -159,7 +222,14 @@ def collect(dirs):
 def main(dirs, today=None):
     today = today or dt.date.today(); s0 = season_start(today)
     store = {}
-    try: store = json.load(open('prev/rprof.json', encoding='utf-8')).get('f', {})
+    try:
+        store = json.load(open('prev/rprof.json', encoding='utf-8')).get('f', {})
+        # 누적분 정리: 편명으로 노선이 확인되는 제주항공 편('*' 포함)과 새 기준으로 확인된 편('+')만 남김 — 예전 기준 누적분에는 다른 노선 편이 섞여 있었음
+        def keep(k, v):
+            cs = str(v[2]); return cs.endswith('+') or k in SCHED.get(cs.rstrip('*'), ())
+        if SCHED:
+            store = {k: {i: v for i, v in F.items() if keep(k, v)} for k, F in store.items()}
+            store = {k: F for k, F in store.items() if F}
     except Exception: pass
     for k, F in collect(dirs).items():
         store.setdefault(k, {}).update(F)
@@ -167,12 +237,12 @@ def main(dirs, today=None):
     for k in list(store):
         store[k] = {i: v for i, v in store[k].items() if v[0] >= lim}
         if not store[k]: del store[k]
-    json.dump({'v': 1, 'season': lim, 'made': int(dt.datetime.now(dt.timezone.utc).timestamp()), 'f': store}, open('rprof.json', 'w'), separators=(',', ':'))
+    json.dump({'v': 2, 'season': lim, 'made': int(dt.datetime.now(dt.timezone.utc).timestamp()), 'f': store}, open('rprof.json', 'w'), separators=(',', ':'))
     out = {}; days_all = max(1, (today - s0).days + 1)
     for key, F in sorted(store.items()):
         a, b = key.split('-'); A, B = AP[a], AP[b]; L = nm(A, B)
         rows = list(F.values())
-        def search(mo, relax):
+        def search(mo, relax, rows):
             res = None
             for only737 in (True, False):
                 if relax and not only737 and res: break   # 완화 단계는 737 결과가 있으면 다른 기종(다른 항로 가능)을 섞지 않음
@@ -205,20 +275,32 @@ def main(dirs, today=None):
         # 엄격 기준 결과가 '사용 가능'이 아니면 완화 기준도 계산해 더 나은 쪽을 고름
         # (2026-12-18: 엄격 기준으로 8편만 채워지면 품질이 낮아도 완화 단계를 건너뛰어, 자료가 늘수록 '일부'가 '공백'으로 떨어지던 문제)
         RANK = {'ok': 4, 'unsure': 3.5, 'part': 3, 'wide': 1, 'gap': 0}   # 'unsure'(공백을 다른 길로 지나는 편 있음)는 주의 표시라 완화 결과로 덮지 않음
-        best = None
-        for mo in MINOBS:
-            rx = mo < MINOBS[0]; r = search(mo, rx)
-            if not r: continue
-            q, gnm = grade(r, rx)
-            if best is None or RANK[q] > RANK[best[1]]: best = (r, q, gnm, rx)
-            if q == 'ok': break
+        def pick(rows):
+            best = None
+            for mo in MINOBS:
+                rx = mo < MINOBS[0]; r = search(mo, rx, rows)
+                if not r: continue
+                q, gnm = grade(r, rx)
+                if best is None or RANK[q] > RANK[best[1]]: best = (r, q, gnm, rx)
+                if q == 'ok': break
+            return best
+        full = [v for v in rows if not str(v[2]).endswith('*')]; npart = len(rows) - len(full)
+        best = pick(full); usedp = False
+        if npart and (best is None or best[1] != 'ok'):       # 양끝이 잡힌 편만으로 충분하면 '*' 항적은 쓰지 않음
+            b2 = pick(rows)
+            if b2:
+                if b2[1] == 'ok': b2 = (b2[0], 'part', b2[2], b2[3])     # '*' 항적이 섞인 결과는 'ok'로 올리지 않음
+                if best is None or RANK[b2[1]] > RANK[best[1]]: best = b2; usedp = True
         if not best:
-            out[key] = {'n': len(rows), 'qual': 'few'}; continue
+            out[key] = {'n': len(rows), 'qual': 'few'}
+            if npart: out[key]['np'] = npart
+            continue
         (c, cov, sp, n, W, only737, lanes, gp), qual, gnm, relax = best
         if qual == 'unsure': out[key] = {'n': n, 'days': W, 'qual': 'unsure', 'cov': round(cov, 2), 'sp': round(sp, 1)}; continue
         o = {'n': n, 'days': W, 'b737': only737, 'cov': round(cov, 2), 'gapNM': gnm, 'sp': round(sp, 1), 'qual': qual, 'w': to_w(A, B, L, c)}
         if relax: o['relax'] = 1
         if lanes: o['lanes'] = lanes
+        if usedp: o['np'] = npart
         out[key] = o
     json.dump(out, open('route.json', 'w'), ensure_ascii=False)
     ok = sum(1 for v in out.values() if v.get('qual') == 'ok')

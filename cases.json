@@ -1,6 +1,29 @@
 [
 {
 "icao": "ZSPD",
+"day": "20261224",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798072200,
+"last": 1798083000,
+"n": 0,
+"sig": [
+"ZSHA 1 TURB"
+]
+},
+{
+"icao": "PGSN",
+"day": "20261224",
+"gmax": 24,
+"ws": false,
+"ts": true,
+"first": 1798071840,
+"last": 1798073640,
+"n": 2
+},
+{
+"icao": "ZSPD",
 "day": "20261223",
 "gmax": 0,
 "ws": false,
@@ -59,12 +82,12 @@
 {
 "icao": "PGSN",
 "day": "20261223",
-"gmax": 22,
+"gmax": 24,
 "ws": false,
 "ts": true,
 "first": 1797989940,
-"last": 1797990840,
-"n": 4
+"last": 1798070280,
+"n": 5
 },
 {
 "icao": "ZSPD",

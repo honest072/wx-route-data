@@ -14,6 +14,78 @@
 ]
 },
 {
+"icao": "VHHH",
+"day": "20261224",
+"gmax": 8,
+"ws": true,
+"ts": false,
+"first": 1798088400,
+"last": 1798088400,
+"n": 1
+},
+{
+"icao": "RPVM",
+"day": "20261224",
+"gmax": 7,
+"ws": false,
+"ts": true,
+"first": 1798088400,
+"last": 1798088400,
+"n": 1
+},
+{
+"icao": "RJOM",
+"day": "20261224",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798087740,
+"last": 1798102140,
+"n": 0,
+"sig": [
+"RJJJ F01 TURB"
+]
+},
+{
+"icao": "RJGG",
+"day": "20261224",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798087740,
+"last": 1798102140,
+"n": 0,
+"sig": [
+"RJJJ F01 TURB"
+]
+},
+{
+"icao": "RJFF",
+"day": "20261224",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798087740,
+"last": 1798102140,
+"n": 0,
+"sig": [
+"RJJJ F01 TURB"
+]
+},
+{
+"icao": "RJBB",
+"day": "20261224",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798087740,
+"last": 1798102140,
+"n": 0,
+"sig": [
+"RJJJ F01 TURB"
+]
+},
+{
 "icao": "RJAA",
 "day": "20261224",
 "gmax": 0,
@@ -34,7 +106,7 @@
 "ts": false,
 "first": 1798078800,
 "last": 1798083000,
-"n": 8
+"n": 13
 },
 {
 "icao": "PGSN",

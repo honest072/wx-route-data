@@ -45,7 +45,7 @@
 "ts": false,
 "first": 1798187400,
 "last": 1798225200,
-"n": 5
+"n": 6
 },
 {
 "icao": "RKTU",
@@ -54,11 +54,12 @@
 "ws": false,
 "ts": false,
 "first": 1798203600,
-"last": 1798232400,
+"last": 1798246800,
 "n": 0,
 "sig": [
 "RKRR C01 TURB",
-"RKRR C02 TURB"
+"RKRR C02 TURB",
+"RKRR C03 TURB"
 ]
 },
 {
@@ -68,11 +69,12 @@
 "ws": false,
 "ts": false,
 "first": 1798203600,
-"last": 1798232400,
+"last": 1798246800,
 "n": 0,
 "sig": [
 "RKRR C01 TURB",
-"RKRR C02 TURB"
+"RKRR C02 TURB",
+"RKRR C03 TURB"
 ]
 },
 {
@@ -82,11 +84,12 @@
 "ws": false,
 "ts": false,
 "first": 1798203600,
-"last": 1798232400,
+"last": 1798246800,
 "n": 0,
 "sig": [
 "RKRR C01 TURB",
-"RKRR C02 TURB"
+"RKRR C02 TURB",
+"RKRR C03 TURB"
 ]
 },
 {
@@ -97,10 +100,11 @@
 "ts": false,
 "first": 1798160400,
 "last": 1798232400,
-"n": 64,
+"n": 65,
 "sig": [
 "RKRR C01 TURB",
-"RKRR C02 TURB"
+"RKRR C02 TURB",
+"RKRR C03 TURB"
 ]
 },
 {
@@ -110,11 +114,12 @@
 "ws": false,
 "ts": false,
 "first": 1798203600,
-"last": 1798232400,
+"last": 1798246800,
 "n": 0,
 "sig": [
 "RKRR C01 TURB",
-"RKRR C02 TURB"
+"RKRR C02 TURB",
+"RKRR C03 TURB"
 ]
 },
 {
@@ -124,11 +129,12 @@
 "ws": true,
 "ts": false,
 "first": 1798171200,
-"last": 1798228800,
-"n": 59,
+"last": 1798232400,
+"n": 62,
 "sig": [
 "RKRR C01 TURB",
-"RKRR C02 TURB"
+"RKRR C02 TURB",
+"RKRR C03 TURB"
 ]
 },
 {
@@ -139,10 +145,11 @@
 "ts": false,
 "first": 1798167600,
 "last": 1798232400,
-"n": 22,
+"n": 23,
 "sig": [
 "RKRR C01 TURB",
-"RKRR C02 TURB"
+"RKRR C02 TURB",
+"RKRR C03 TURB"
 ]
 },
 {
@@ -232,8 +239,8 @@
 "ws": true,
 "ts": false,
 "first": 1798160880,
-"last": 1798231020,
-"n": 164
+"last": 1798234200,
+"n": 171
 },
 {
 "icao": "ZSPD",

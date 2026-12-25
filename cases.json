@@ -6,12 +6,13 @@
 "ws": false,
 "ts": false,
 "first": 1798156800,
-"last": 1798198200,
+"last": 1798212600,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
 "ZSHA 12 TURB",
-"ZSHA 3 TURB"
+"ZSHA 3 TURB",
+"ZSHA 5 TURB"
 ]
 },
 {
@@ -41,8 +42,8 @@
 "ws": true,
 "ts": false,
 "first": 1798160400,
-"last": 1798194600,
-"n": 46
+"last": 1798198200,
+"n": 52
 },
 {
 "icao": "RKPC",
@@ -51,8 +52,8 @@
 "ws": true,
 "ts": false,
 "first": 1798171200,
-"last": 1798192800,
-"n": 16
+"last": 1798196400,
+"n": 19
 },
 {
 "icao": "RKJB",
@@ -61,8 +62,8 @@
 "ws": false,
 "ts": false,
 "first": 1798167600,
-"last": 1798195080,
-"n": 7
+"last": 1798196400,
+"n": 9
 },
 {
 "icao": "RJOM",
@@ -98,7 +99,7 @@
 "ts": false,
 "first": 1798186380,
 "last": 1798200780,
-"n": 1,
+"n": 2,
 "sig": [
 "RJJJ L01 TURB"
 ]
@@ -123,8 +124,8 @@
 "ws": true,
 "ts": false,
 "first": 1798160880,
-"last": 1798194600,
-"n": 77
+"last": 1798198920,
+"n": 87
 },
 {
 "icao": "ZSPD",

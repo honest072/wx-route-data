@@ -26,6 +26,11 @@ PAIRS = ['GMP-CJU','PUS-CJU','CJJ-CJU','TAE-CJU','MWX-CJU','ICN-NRT','ICN-KIX','
  # 2026-12-25 추가(12월 신규 노선)
  'ICN-HKD','PUS-CTS','PUS-MNL','ICN-YNJ','KWJ-CJU','PUS-DYG','PUS-KHH','PUS-KWL','PUS-PVG','PUS-SIN','PUS-TAG','PUS-TPE','TAE-KWL','TAE-SJW']
 PSET = set(PAIRS)
+try:
+    import json as _json, os as _os
+    SCHED = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'sched.json'), encoding='utf-8'))
+except Exception:
+    SCHED = {}
 
 def nm(a, b):
     la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
@@ -68,6 +73,16 @@ def classify(seg):
     if len(seg) < 20: return None
     s, e = (seg[0]['lat'], seg[0]['lon']), (seg[-1]['lat'], seg[-1]['lon'])
     o, d = nearest_ap(s, 80), nearest_ap(e, 80)
+    # 제주항공 편명은 편명표의 구간을 우선함(하코다테·삿포로, 김포·인천처럼 80NM 안에 공항이 둘인 경우와 통과 항적 혼입 방지)
+    _n = {}
+    for p in seg:
+        if p['cs']: _n[p['cs']] = _n.get(p['cs'], 0) + 1
+    _m = max(_n, key=_n.get) if _n else ''
+    if _m in SCHED:
+        hit = [r.split('-') for r in SCHED[_m] if r.split('-')[0] in AP and r.split('-')[1] in AP
+               and nm(s, AP[r.split('-')[0]]) <= 80 and nm(e, AP[r.split('-')[1]]) <= 80]
+        if not hit: return None
+        o, d = hit[0]
     if not o or not d or o == d: return None
     key = f'{o}-{d}'; rev = False
     if key not in PSET:

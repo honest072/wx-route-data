@@ -30,18 +30,18 @@
 "ws": true,
 "ts": false,
 "first": 1798160400,
-"last": 1798174800,
-"n": 18
+"last": 1798178400,
+"n": 24
 },
 {
 "icao": "RKPC",
 "day": "20261225",
-"gmax": 36,
+"gmax": 40,
 "ws": true,
 "ts": false,
 "first": 1798171200,
-"last": 1798174800,
-"n": 3
+"last": 1798178400,
+"n": 6
 },
 {
 "icao": "RKJB",
@@ -60,8 +60,8 @@
 "ws": true,
 "ts": false,
 "first": 1798160880,
-"last": 1798174800,
-"n": 33
+"last": 1798178400,
+"n": 42
 },
 {
 "icao": "ZSPD",

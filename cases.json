@@ -20,7 +20,7 @@
 "ts": true,
 "first": 1798156800,
 "last": 1798157580,
-"n": 2
+"n": 3
 },
 {
 "icao": "RKSI",
@@ -29,18 +29,28 @@
 "ws": true,
 "ts": false,
 "first": 1798160400,
-"last": 1798160400,
+"last": 1798167600,
+"n": 6
+},
+{
+"icao": "RKJB",
+"day": "20261225",
+"gmax": 37,
+"ws": false,
+"ts": false,
+"first": 1798167600,
+"last": 1798167600,
 "n": 1
 },
 {
 "icao": "RCTP",
 "day": "20261225",
-"gmax": 17,
+"gmax": 33,
 "ws": true,
 "ts": false,
 "first": 1798160880,
-"last": 1798160880,
-"n": 1
+"last": 1798166280,
+"n": 10
 },
 {
 "icao": "ZSPD",

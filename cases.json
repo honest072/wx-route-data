@@ -6,10 +6,11 @@
 "ws": false,
 "ts": false,
 "first": 1798156800,
-"last": 1798227000,
+"last": 1798241400,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
+"ZSHA 10 TURB",
 "ZSHA 12 TURB",
 "ZSHA 3 TURB",
 "ZSHA 5 TURB",
@@ -43,8 +44,8 @@
 "ws": false,
 "ts": false,
 "first": 1798187400,
-"last": 1798187400,
-"n": 3
+"last": 1798225200,
+"n": 4
 },
 {
 "icao": "RKTU",
@@ -96,7 +97,7 @@
 "ts": false,
 "first": 1798160400,
 "last": 1798232400,
-"n": 60,
+"n": 62,
 "sig": [
 "RKRR C01 TURB",
 "RKRR C02 TURB"
@@ -123,8 +124,8 @@
 "ws": true,
 "ts": false,
 "first": 1798171200,
-"last": 1798223760,
-"n": 48,
+"last": 1798225200,
+"n": 54,
 "sig": [
 "RKRR C01 TURB",
 "RKRR C02 TURB"
@@ -138,7 +139,7 @@
 "ts": false,
 "first": 1798167600,
 "last": 1798232400,
-"n": 20,
+"n": 21,
 "sig": [
 "RKRR C01 TURB",
 "RKRR C02 TURB"
@@ -168,7 +169,8 @@
 "n": 0,
 "sig": [
 "RJJJ L01 TURB",
-"RJJJ N01 TURB"
+"RJJJ N01 TURB",
+"RJJJ N02 TURB"
 ]
 },
 {
@@ -205,7 +207,8 @@
 "n": 0,
 "sig": [
 "RJJJ L01 TURB",
-"RJJJ N01 TURB"
+"RJJJ N01 TURB",
+"RJJJ N02 TURB"
 ]
 },
 {
@@ -218,7 +221,8 @@
 "last": 1798236060,
 "n": 0,
 "sig": [
-"RJJJ N01 TURB"
+"RJJJ N01 TURB",
+"RJJJ N02 TURB"
 ]
 },
 {
@@ -228,8 +232,8 @@
 "ws": true,
 "ts": false,
 "first": 1798160880,
-"last": 1798223400,
-"n": 151
+"last": 1798227000,
+"n": 157
 },
 {
 "icao": "ZSPD",

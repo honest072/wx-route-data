@@ -1,5 +1,35 @@
 [
 {
+"icao": "RKPC",
+"day": "20261226",
+"gmax": 34,
+"ws": true,
+"ts": false,
+"first": 1798243200,
+"last": 1798246800,
+"n": 3
+},
+{
+"icao": "RJOM",
+"day": "20261226",
+"gmax": 22,
+"ws": true,
+"ts": false,
+"first": 1798246800,
+"last": 1798246800,
+"n": 1
+},
+{
+"icao": "RCTP",
+"day": "20261226",
+"gmax": 19,
+"ws": true,
+"ts": false,
+"first": 1798243200,
+"last": 1798246800,
+"n": 3
+},
+{
 "icao": "ZSPD",
 "day": "20261225",
 "gmax": 0,
@@ -130,7 +160,7 @@
 "ts": false,
 "first": 1798171200,
 "last": 1798239600,
-"n": 68,
+"n": 69,
 "sig": [
 "RKRR C01 TURB",
 "RKRR C02 TURB",
@@ -243,17 +273,17 @@
 "ts": false,
 "first": 1798160880,
 "last": 1798241400,
-"n": 184
+"n": 187
 },
 {
 "icao": "PGSN",
 "day": "20261225",
-"gmax": 13,
+"gmax": 24,
 "ws": false,
 "ts": true,
 "first": 1798235640,
-"last": 1798235640,
-"n": 2
+"last": 1798242840,
+"n": 3
 },
 {
 "icao": "ZSPD",

@@ -1,6 +1,29 @@
 [
 {
 "icao": "ZSPD",
+"day": "20261227",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798342200,
+"last": 1798356600,
+"n": 0,
+"sig": [
+"ZSHA 1 TURB"
+]
+},
+{
+"icao": "RCTP",
+"day": "20261227",
+"gmax": 16,
+"ws": true,
+"ts": false,
+"first": 1798347180,
+"last": 1798349400,
+"n": 3
+},
+{
+"icao": "ZSPD",
 "day": "20261226",
 "gmax": 0,
 "ws": false,

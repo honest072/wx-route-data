@@ -19,8 +19,8 @@
 "ws": false,
 "ts": true,
 "first": 1798376400,
-"last": 1798376400,
-"n": 1
+"last": 1798387200,
+"n": 2
 },
 {
 "icao": "RKPC",
@@ -29,8 +29,18 @@
 "ws": true,
 "ts": false,
 "first": 1798369200,
-"last": 1798376400,
-"n": 3
+"last": 1798394400,
+"n": 6
+},
+{
+"icao": "RJFF",
+"day": "20261227",
+"gmax": 8,
+"ws": false,
+"ts": true,
+"first": 1798387200,
+"last": 1798389000,
+"n": 2
 },
 {
 "icao": "RCTP",

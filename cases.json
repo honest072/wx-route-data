@@ -6,10 +6,24 @@
 "ws": false,
 "ts": false,
 "first": 1798515000,
-"last": 1798529400,
+"last": 1798558200,
 "n": 0,
 "sig": [
-"ZSHA 2 TURB"
+"ZSHA 2 TURB",
+"ZSHA 4 TURB"
+]
+},
+{
+"icao": "RJCC",
+"day": "20261229",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798543020,
+"last": 1798557420,
+"n": 0,
+"sig": [
+"RJJJ P01 TURB"
 ]
 },
 {

@@ -6,11 +6,22 @@
 "ws": false,
 "ts": false,
 "first": 1798590600,
-"last": 1798601400,
+"last": 1798630200,
 "n": 0,
 "sig": [
-"ZSHA 1 TURB"
+"ZSHA 1 TURB",
+"ZSHA 5 TURB"
 ]
+},
+{
+"icao": "ZMCK",
+"day": "20261230",
+"gmax": 37,
+"ws": false,
+"ts": false,
+"first": 1798612200,
+"last": 1798612200,
+"n": 1
 },
 {
 "icao": "ZSPD",

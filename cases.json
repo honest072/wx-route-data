@@ -1,6 +1,74 @@
 [
 {
 "icao": "ZSPD",
+"day": "20261231",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798687800,
+"last": 1798702200,
+"n": 0,
+"sig": [
+"ZSHA 1 TURB"
+]
+},
+{
+"icao": "RJOM",
+"day": "20261231",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798696080,
+"last": 1798710480,
+"n": 0,
+"sig": [
+"RJJJ T01 TURB",
+"RJJJ T02 TURB"
+]
+},
+{
+"icao": "RJGG",
+"day": "20261231",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798697520,
+"last": 1798711920,
+"n": 0,
+"sig": [
+"RJJJ T02 TURB"
+]
+},
+{
+"icao": "RJFF",
+"day": "20261231",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798696080,
+"last": 1798710480,
+"n": 0,
+"sig": [
+"RJJJ T01 TURB",
+"RJJJ T02 TURB"
+]
+},
+{
+"icao": "RJBB",
+"day": "20261231",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798696080,
+"last": 1798710480,
+"n": 0,
+"sig": [
+"RJJJ T01 TURB",
+"RJJJ T02 TURB"
+]
+},
+{
+"icao": "ZSPD",
 "day": "20261230",
 "gmax": 0,
 "ws": false,

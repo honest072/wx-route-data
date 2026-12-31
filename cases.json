@@ -6,12 +6,23 @@
 "ws": false,
 "ts": false,
 "first": 1798687800,
-"last": 1798731000,
+"last": 1798759800,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
-"ZSHA 5 TURB"
+"ZSHA 5 TURB",
+"ZSHA 9 TURB"
 ]
+},
+{
+"icao": "ROAH",
+"day": "20261231",
+"gmax": 36,
+"ws": false,
+"ts": false,
+"first": 1798747200,
+"last": 1798747200,
+"n": 1
 },
 {
 "icao": "RKSI",
@@ -20,18 +31,28 @@
 "ws": true,
 "ts": false,
 "first": 1798720200,
-"last": 1798729200,
-"n": 4
+"last": 1798749000,
+"n": 7
 },
 {
 "icao": "RKPC",
 "day": "20261231",
-"gmax": 40,
+"gmax": 45,
 "ws": true,
 "ts": false,
 "first": 1798725600,
-"last": 1798729200,
-"n": 2
+"last": 1798750800,
+"n": 9
+},
+{
+"icao": "RKJB",
+"day": "20261231",
+"gmax": 43,
+"ws": false,
+"ts": false,
+"first": 1798742880,
+"last": 1798751400,
+"n": 7
 },
 {
 "icao": "RJOM",
@@ -63,12 +84,12 @@
 {
 "icao": "RJFF",
 "day": "20261231",
-"gmax": 0,
+"gmax": 40,
 "ws": false,
 "ts": false,
 "first": 1798696080,
-"last": 1798710480,
-"n": 0,
+"last": 1798750800,
+"n": 2,
 "sig": [
 "RJJJ T01 TURB",
 "RJJJ T02 TURB"
@@ -100,6 +121,16 @@
 "sig": [
 "RJJJ V03 TURB"
 ]
+},
+{
+"icao": "RCTP",
+"day": "20261231",
+"gmax": 30,
+"ws": true,
+"ts": false,
+"first": 1798744620,
+"last": 1798750920,
+"n": 4
 },
 {
 "icao": "ZSPD",

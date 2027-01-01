@@ -35,6 +35,8 @@ jobs:
           fi
       - name: 공항 기상 보관분(복행·홀딩·회항과 짝지을 METAR)
         run: git clone --depth 1 -b wxlog https://github.com/${GITHUB_REPOSITORY}.git adsb/wx || true
+      - name: 과거 예상 바람(비행 시간 보정값 계산용)
+        run: git clone --depth 1 -b hist https://github.com/${GITHUB_REPOSITORY}.git /tmp/hist && ln -s /tmp/hist adsb/hist || true
       - name: 항적 받기·계산
         run: bash adsb/run.sh ${{ inputs.days || '14' }}
       - name: 올리기(adsb 브랜치)
@@ -42,6 +44,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p pub && cp adsb/app.json adsb/rwy.json adsb/shear.json adsb/obs.json adsb/pfx_app.json adsb/pfa_app.json adsb/route.json adsb/rprof.json adsb/apops.json adsb/apev.json adsb/tod2.log adsb/pfr.json adsb/phstat.json adsb/phrw.log adsb/phver.json pub/ 2>/dev/null || true
+          cp adsb/ftc.json adsb/ftpairs.json.gz pub/ 2>/dev/null || true   # 비행 시간 보정값·편별 누적
           mkdir -p pub/phev && cp adsb/phev/*.json.gz pub/phev/ 2>/dev/null || true   # 편별 단계 시각 누적(지우지 않음)
           cd pub
           git init -b adsb

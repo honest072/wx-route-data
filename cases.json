@@ -1,15 +1,59 @@
 [
 {
+"icao": "RKPC",
+"day": "20270101",
+"gmax": 43,
+"ws": true,
+"ts": false,
+"first": 1798761600,
+"last": 1798770000,
+"n": 7
+},
+{
+"icao": "RJOM",
+"day": "20270101",
+"gmax": 36,
+"ws": false,
+"ts": false,
+"first": 1798765200,
+"last": 1798765200,
+"n": 1
+},
+{
+"icao": "RJAA",
+"day": "20270101",
+"gmax": 0,
+"ws": false,
+"ts": false,
+"first": 1798764960,
+"last": 1798779360,
+"n": 0,
+"sig": [
+"RJJJ X01 TURB"
+]
+},
+{
+"icao": "RCTP",
+"day": "20270101",
+"gmax": 21,
+"ws": true,
+"ts": false,
+"first": 1798761600,
+"last": 1798771080,
+"n": 7
+},
+{
 "icao": "ZSPD",
 "day": "20261231",
 "gmax": 0,
 "ws": false,
 "ts": false,
 "first": 1798687800,
-"last": 1798759800,
+"last": 1798774200,
 "n": 0,
 "sig": [
 "ZSHA 1 TURB",
+"ZSHA 11 TURB",
 "ZSHA 5 TURB",
 "ZSHA 9 TURB"
 ]
@@ -129,8 +173,8 @@
 "ws": true,
 "ts": false,
 "first": 1798744620,
-"last": 1798750920,
-"n": 4
+"last": 1798761300,
+"n": 5
 },
 {
 "icao": "ZSPD",

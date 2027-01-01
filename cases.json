@@ -6,10 +6,11 @@
 "ws": false,
 "ts": false,
 "first": 1798788600,
-"last": 1798803000,
+"last": 1798831800,
 "n": 0,
 "sig": [
-"ZSHA 2 TURB"
+"ZSHA 2 TURB",
+"ZSHA 4 TURB"
 ]
 },
 {
@@ -19,8 +20,8 @@
 "ws": true,
 "ts": false,
 "first": 1798761600,
-"last": 1798801200,
-"n": 10
+"last": 1798826400,
+"n": 13
 },
 {
 "icao": "RJOM",
@@ -63,8 +64,8 @@
 "ws": true,
 "ts": false,
 "first": 1798761600,
-"last": 1798771080,
-"n": 7
+"last": 1798826400,
+"n": 9
 },
 {
 "icao": "ZSPD",

@@ -13,5 +13,6 @@ python3 -I rwy.py "${DIRS[@]}"
 python3 -I wind.py "${DIRS[@]}"
 python3 -I route.py "${DIRS[@]}"
 python3 -I pack.py "$S~$E"
+python3 -I ftcal.py hist >> tod2.log || echo "ftcal 실패(건너뜀)"   # 그날 바람 비행 시간 보정값(노선·방향별) → ftc.json, app.json FTC
 python3 -I apops.py "${DIRS[@]}" || echo "apops 실패(건너뜀)"
 rm -rf d????

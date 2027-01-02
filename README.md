@@ -41,7 +41,7 @@ ECMWF(유럽중기예보센터) IFS 0.25° 공개 예보를 AWS에서 직접 받
 |---|---|
 | `.github/workflows/ecmwf.yml` | 3시간마다 실행 설정 |
 | `pipeline/make.py` | 최신 발표분 확인 → 필요한 변수·층만 받기 → 노선 범위로 자르기 → 지점별 보간 → JSON 저장 |
-| `pipeline/routes.json` | 앱의 노선별 계산 지점(67개 노선 × 왕복 = 134개 방향) |
+| `pipeline/routes.json` | 앱의 노선별 계산 지점(71개 노선 × 왕복 = 142개 방향) |
 | `pipeline/requirements.txt` | 필요한 파이썬 구성 요소 |
 
 결과(`data` 가지): `manifest.json`(발표 시각·단계·노선 목록), `r/<출발>-<도착>.json`(노선별 값, 정수로 줄여 저장 — 풍속 kt×10, 기온 ℃×10, 고도 m, 돌풍 kt×10, 강수 mm/h×100, 상층운 %)
